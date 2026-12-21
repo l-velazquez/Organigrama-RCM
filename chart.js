@@ -8,10 +8,11 @@ const messages = {
     es: {
         campus: "Recinto de Ciencias Médicas", university: "Universidad de Puerto Rico",
         title: "Organigrama institucional", updated: "Actualizado el", units: "unidades",
-        search: "Buscar por nombre o sigla", clear: "Borrar búsqueda",
+        search: "Buscar por nombre o sigla", hint: "Nombre o sigla", clear: "Borrar búsqueda",
         expand: "Expandir todo", collapse: "Contraer todo", light: "Usar modo claro", dark: "Usar modo oscuro",
         results: "Resultados", empty: "Sin resultados. Pruebe otro nombre o sigla.",
         direct: "Unidades directas", path: "Ruta", loading: "Cargando…",
+        groups: {deans: "Decanatos", schools: "Escuelas y facultades", central: "Rectoría y cuerpos de gobierno"},
         error: "No se pudo cargar el organigrama. Vuelva a cargar la página.",
         types: {
             executive_leadership: "Dirección", governing_body: "Órgano de gobierno",
@@ -24,10 +25,11 @@ const messages = {
     en: {
         campus: "Medical Sciences Campus", university: "University of Puerto Rico",
         title: "Organizational chart", updated: "Updated", units: "units",
-        search: "Search by name or acronym", clear: "Clear search",
+        search: "Search by name or acronym", hint: "Name or acronym", clear: "Clear search",
         expand: "Expand all", collapse: "Collapse all", light: "Use light mode", dark: "Use dark mode",
         results: "Results", empty: "No results. Try another name or acronym.",
         direct: "Direct subunits", path: "Path", loading: "Loading…",
+        groups: {deans: "Deanships", schools: "Schools and faculties", central: "Chancellor's office and governing bodies"},
         error: "Could not load the chart. Reload the page to try again.",
         types: {
             executive_leadership: "Leadership", governing_body: "Governing body",
@@ -100,6 +102,12 @@ function indexNames(node) {
     node.sub_elements?.forEach(indexNames);
 }
 
+const narrow = matchMedia("(max-width: 760px)");
+function placeholder() {
+    query.placeholder = narrow.matches ? t.hint : t.search;
+}
+narrow.addEventListener("change", placeholder);
+
 function theme() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     $("#theme").replaceChildren(icon(dark ? "sun" : "moon"));
@@ -112,10 +120,14 @@ function translate() {
     document.title = t.title + " · " + t.campus;
     for (const label of ["campus", "university", "updated"]) $("#" + label).textContent = t[label];
     $("h1").textContent = t.title;
-    query.placeholder = query.ariaLabel = t.search;
+    query.ariaLabel = t.search;
+    placeholder();
     matches.ariaLabel = t.results;
     $("#clear").ariaLabel = t.clear;
-    for (const key of ["expand", "collapse"]) $("#" + key).replaceChildren(icon(key), t[key]);
+    for (const key of ["expand", "collapse"]) {
+        $("#" + key).replaceChildren(icon(key), el("span", "label", t[key]));
+        $("#" + key).title = t[key];
+    }
     for (const button of document.querySelectorAll("[data-lang]")) {
         button.setAttribute("aria-pressed", button.dataset.lang === lang);
     }
@@ -130,9 +142,7 @@ function translate() {
     $("time").textContent = new Intl.DateTimeFormat(lang === "es" ? "es-PR" : "en-US",
         {dateStyle: "long", timeZone: "UTC"}).format(new Date(date));
     units.clear();
-    const list = el("ul", "tree");
-    list.append(render(data[lang].structure.rectoria, []));
-    $("#chart").replaceChildren(list);
+    $("#chart").replaceChildren(...renderRoot(data[lang].structure.rectoria));
     $("#total").textContent = units.size + " " + t.units;
 }
 
@@ -143,25 +153,74 @@ function setOpen(unit, open) {
     else expanded.delete(unit.id);
 }
 
-function render(node, parents) {
-    const {name, id, type, acronym, sub_elements: children} = node;
-    const item = el("li", type);
-    const row = el(children ? "button" : "div", "row");
-    const unit = {name, id, row, parents, acronym};
-    units.set(id, unit);
-    item.append(row);
-    if (parents.length < 2) {
+// A badge that only repeats the first word of the name ("Oficina" on "Oficina de…") adds noise.
+function redundant(name, type) {
+    return normalize(name).startsWith(normalize(t.types[type] || "").split(" ")[0] + " ");
+}
+
+function label(row, unit, type) {
+    const {name, acronym, id} = unit;
+    if (unit.parents.length < 2) {
         const symbol = el("span", "symbol");
         symbol.append(icon(id));
         row.append(symbol);
     }
-    const label = el("span", "name", name);
-    if (acronym && !name.includes("(" + acronym + ")")) label.append(el("span", "acronym", acronym));
-    row.append(label, el("span", "badge", t.types[type]));
+    const text = el("span", "text");
+    const title = el("span", "name", name);
+    if (acronym && !name.includes("(" + acronym + ")")) title.append(el("span", "acronym", acronym));
+    text.append(title);
+    if (!redundant(name, type)) text.append(el("span", "badge", t.types[type]));
+    row.append(text);
+}
+
+function counter(total) {
+    const count = el("span", "count", total);
+    count.prepend(el("span", "sr", t.direct + " "));
+    const word = el("span", "word", " " + t.units);
+    word.ariaHidden = "true";
+    count.append(word);
+    return count;
+}
+
+function renderRoot(node) {
+    const {name, id, type, acronym, sub_elements: children = []} = node;
+    const row = el("div", "row root " + type);
+    const unit = {name, id, row, parents: [], acronym, type};
+    units.set(id, unit);
+    row.tabIndex = -1;
+    label(row, unit, type);
+    row.append(counter(children.length));
+    if (selected === id) highlight(unit);
+    const kinds = {deans: ["deanship"], schools: ["school_faculty"]};
+    const sections = [];
+    for (const key of ["deans", "schools", "central"]) {
+        const members = children.filter(child => kinds[key]
+            ? kinds[key].includes(child.type)
+            : !Object.values(kinds).flat().includes(child.type));
+        if (!members.length) continue;
+        const section = el("section", "group");
+        const heading = el("h2", "", t.groups[key]);
+        heading.id = "group-" + key;
+        heading.append(el("span", "tally", members.length));
+        const list = el("ul", "tree");
+        list.setAttribute("aria-labelledby", heading.id);
+        for (const child of members) list.append(render(child, [unit]));
+        section.append(heading, list);
+        sections.push(section);
+    }
+    return [row, ...sections];
+}
+
+function render(node, parents) {
+    const {name, id, type, acronym, sub_elements: children} = node;
+    const item = el("li", type + " level-" + Math.min(parents.length, 3));
+    const row = el(children ? "button" : "div", "row");
+    const unit = {name, id, row, parents, acronym, type};
+    units.set(id, unit);
+    item.append(row);
+    label(row, unit, type);
     if (children) {
-        const count = el("span", "count", children.length);
-        count.prepend(el("span", "sr", t.direct + " "));
-        row.append(count, icon("arrow"));
+        row.append(counter(children.length), icon("arrow"));
         unit.list = el("ul", "branches");
         for (const child of children) unit.list.append(render(child, [...parents, unit]));
         item.append(unit.list);
@@ -174,13 +233,14 @@ function render(node, parents) {
     return item;
 }
 
+// Every unit sits under Rectoría, so the root is left out of the visible path.
 function trail(unit) {
-    return unit.parents.map(parent => parent.name).join(" › ");
+    return unit.parents.slice(1).map(parent => parent.name).join(" › ");
 }
 
 function highlight(unit) {
     unit.row.setAttribute("aria-current", "true");
-    if (unit.parents.length) {
+    if (unit.parents.length > 1) {
         const path = el("span", "path", trail(unit));
         path.prepend(el("span", "sr", t.path + " "));
         unit.row.querySelector(".name").prepend(path);
@@ -197,7 +257,7 @@ function deselect() {
 function jump(unit) {
     closeResults();
     deselect();
-    for (const parent of unit.parents) setOpen(parent, true);
+    for (const parent of unit.parents) if (parent.list) setOpen(parent, true);
     selected = unit.id;
     highlight(unit);
     unit.row.focus({preventScroll: true});
@@ -242,8 +302,8 @@ function search() {
         const option = el("li", "option", unit.name);
         option.id = "result-" + unit.id;
         option.setAttribute("role", "option");
-        if (unit.acronym) option.append(" · " + unit.acronym);
-        if (unit.parents.length) option.append(el("span", "path", trail(unit)));
+        if (unit.acronym && !unit.name.includes("(" + unit.acronym + ")")) option.append(" · " + unit.acronym);
+        option.append(el("span", "path", trail(unit) || t.types[unit.type]));
         option.onclick = () => jump(unit);
         matches.append(option);
     }
