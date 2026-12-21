@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" fill="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#cfb2ff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#e8d4ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f7d5e4" stop-opacity=".3"/>
+    </linearGradient>
+    <path id="wave" d="M0 128C166 137 200 -20 362 45S501 203 720 3" stroke="url(#ink)" stroke-width=".9"/>
+    <g id="band">
+      <use href="#wave"/>
+      <use href="#wave" transform="translate(0 6) rotate(-1 365 48)"/>
+      <use href="#wave" transform="translate(0 12) rotate(-2 365 48)"/>
+      <use href="#wave" transform="translate(0 18) rotate(-3 365 48)"/>
+    </g>
+  </defs>
+  <use href="#band"/>
+  <use href="#band" transform="translate(0 24) rotate(-4 365 48)"/>
+  <use href="#band" transform="translate(0 48) rotate(-8 365 48)"/>
+  <use href="#band" transform="translate(0 72) rotate(-12 365 48)"/>
+  <path d="M98 180Q378 131 450 55T706 -12" stroke="#ffb174" stroke-width="1.4"/>
+  <g fill="#ffb174">
+    <circle cx="450" cy="55" r="4"/>
+    <circle cx="326" cy="125" r="3"/>
+    <circle cx="541" cy="2" r="4"/>
+  </g>
+</svg>
