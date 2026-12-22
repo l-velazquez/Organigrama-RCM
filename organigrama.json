@@ -9,45 +9,65 @@
         "initial_collapsed": false,
         "sub_elements": [
           {
+            "name": "Senado Académico",
+            "type": "governing_body",
+            "head": "Dra. Mayra Olavarria Cruz",
+            "initial_collapsed": true
+          },
+          {
+            "name": "Junta Administrativa",
+            "type": "governing_body",
+            "head": "Dra. Mayra Olavarria Cruz (Interina)",
+            "initial_collapsed": true
+          },
+          {
             "name": "Decanato de Asuntos Académicos",
-            "type": "deanery",
+            "type": "deanship",
             "head": "Yasmín Pedrogo Rodríguez, MD, FAAP, MEdL",
             "head_title": "Decana",
             "initial_collapsed": true,
             "sub_elements": [
               {
-                "name": "Decano Asociado",
-                "type": "leadership",
+                "name": "Oficina de Acreditación",
+                "type": "office",
                 "initial_collapsed": true,
                 "sub_elements": [
                   {
-                    "name": "Oficina de Administración",
-                    "type": "office",
+                    "name": "Comité de Mejora Continua de la Calidad",
+                    "type": "unit",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Oficina de Administración",
+                "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Académicos",
+                "type": "associate_deanship",
+                "head": "Dra. Wanda Colón",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro de Educación y Capacitación sobre el SIDA",
+                    "type": "division",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "Programa de Asistencia en Enseñanza e Investigación",
-                    "type": "program",
+                    "name": "Centro de Apoyo Tecnológico en la Academia",
+                    "type": "division",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "Instituto de Neurobiología",
-                    "type": "research_institute",
+                    "name": "División de Educación Continua y Estudios Profesionales",
+                    "type": "division",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "Iniciativa de Capacitación en Investigación Graduada para el Mejoramiento Estudiantil (G-RISE)",
-                    "type": "research_program",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Revista de Ciencias de la Salud de Puerto Rico (PRHSJ)",
-                    "type": "journal",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Instituto de Mentoría para la Investigación en VIH y Salud Mental (MI-HMHR)",
-                    "type": "research_institute",
+                    "name": "Biblioteca",
+                    "type": "center",
                     "initial_collapsed": true
                   },
                   {
@@ -56,369 +76,123 @@
                     "initial_collapsed": true
                   },
                   {
+                    "name": "Oficina de Planificación, Investigación y Avalúo Institucional",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "RCM Online",
+                    "type": "division",
+                    "head": "Dr. Carlos Ortiz",
+                    "initial_collapsed": true
+                  },
+                  {
                     "name": "Oficina del Registrador",
-                    "type": "office",
+                    "type": "department",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "División Central de Educación Continua y Estudios Profesionales",
-                    "type": "division",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficina de Investigación, Planificación y Evaluación Institucional",
-                    "type": "office",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Biblioteca Conrado F. Asenjo",
-                    "type": "library",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Centro de Apoyo Tecnológico en la Academia",
-                    "type": "center",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Centro de Educación y Capacitación sobre el SIDA",
-                    "type": "center",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "División en Línea del RCM",
+                    "name": "Programa de Ayudantías de Cátedra e Investigación",
                     "type": "division",
                     "initial_collapsed": true
                   }
                 ]
               },
               {
-                "name": "Acreditación y Licenciamiento",
-                "type": "office",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Comité de Mejora Continua de la Calidad (CQI)",
-                    "type": "committee",
-                    "initial_collapsed": true
-                  }
-                ]
+                "name": "Instituto de Investigación de Ciencias de la Conducta",
+                "type": "center",
+                "initial_collapsed": true
               },
               {
-                "name": "Programa de Centros de Investigación en Instituciones Minoritarias (RCMI)",
-                "type": "research_program",
+                "name": "Programa G-RISE",
+                "type": "project",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Instituto de Bioética",
+                "type": "center",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Instituto de Neurobiología",
+                "type": "center",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Revista de Ciencias de la Salud de Puerto Rico",
+                "type": "project",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Programa RCMI",
+                "type": "project",
                 "head": "Emma Fernández-Repollet, PhD",
                 "head_title": "Directora",
                 "initial_collapsed": true
               },
               {
-                "name": "Instituto de Investigación en Ciencias del Comportamiento",
-                "type": "research_institute",
-                "initial_collapsed": true
-              },
-              {
                 "name": "Proyecto Título V",
-                "type": "program",
+                "type": "project",
                 "initial_collapsed": true
               },
               {
-                "name": "Instituto de Bioética Eugenio María de Hostos",
-                "type": "institute",
-                "initial_collapsed": true
-              },
-              {
-                "name": "Centro de la Mujer y la Salud",
+                "name": "Centro Mujer y Salud",
                 "type": "center",
-                "initial_collapsed": true
-              }
-            ]
-          },
-          {
-            "name": "Decanato de Investigación",
-            "type": "deanery",
-            "head": "Annabell C. Segarra Marrero",
-            "head_title": "Decana",
-            "initial_collapsed": true
-          },
-          {
-            "name": "Decanato de Estudiantes",
-            "type": "deanery",
-            "head": "Edna Pacheco Acosta, DrPH, MSc",
-            "head_title": "Decana",
-            "initial_collapsed": true,
-            "sub_elements": [
-              {
-                "name": "Oficina del Decano de Estudiantes",
-                "type": "office",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Secretaria Ejecutiva I",
-                    "type": "position",
-                    "head": "Jussett Vega Vega",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Decana Asociada de Estudiantes",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Administración",
-                "type": "department",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Ayudante Especial Decana - Asuntos Administrativos",
-                    "type": "position",
-                    "head": "Carmen I. Rivera Lozada",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Asistente Administrativo IV",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Mensajero II",
-                    "type": "position",
-                    "head": "Héctor Meléndez",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Admisiones",
-                "type": "office",
-                "head": "Maribel Ortiz",
-                "head_title": "Directora",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Secretaria Administrativa II",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Admisiones II",
-                    "type": "position",
-                    "head": "Janette Carrasquillo",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Admisiones II",
-                    "type": "position",
-                    "head": "Vilma Santiago",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Admisiones III",
-                    "type": "position",
-                    "head": "Raiza Hidalgo",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Admisiones III",
-                    "type": "position",
-                    "head": "Ruth Rivera Rolón",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Admisiones III",
-                    "type": "position",
-                    "head": "Yuliana Santiago",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Centro Estudiantil de Consejería y Sicología (CECSI)",
-                "type": "center",
-                "head": "Frank Valentín Silva",
-                "head_title": "Director",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Secretaria Administrativa II",
-                    "type": "position",
-                    "head": "Wendy Guzmán Hernaiz",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Consejero III",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Consejero III",
-                    "type": "position",
-                    "head": "Carlos Cañuelas",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Consejero III",
-                    "type": "position",
-                    "head": "Maribel Pagán",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Sicólogo III",
-                    "type": "position",
-                    "head": "María M Hernández",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Servicios Médicos a Estudiantes",
-                "type": "service",
-                "head": "Sohé Berríos Díaz",
-                "head_title": "Directora",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Enfermera Generalista",
-                    "type": "position",
-                    "head": "Carolyn Domínguez",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Secretaria Administrativa II",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Asistencia Económica",
-                "type": "office",
-                "head": "Yolanda Rivera Rolón",
-                "head_title": "Directora",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Secretaria Administrativa II",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Asistencia Económica IV",
-                    "type": "position",
-                    "head": "Juan Burgos",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Asistencia Económica III",
-                    "type": "position",
-                    "head": "Lymari Vélez",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficial de Asistencia Económica II",
-                    "type": "position",
-                    "head": "Leyda Márquez",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Técnico en Tecnología de Información",
-                    "type": "position",
-                    "head": "Omar Santiago",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Registrador de Datos en Sistemas en Línea I",
-                    "type": "position",
-                    "head": "Efraín Rosario",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Promoción y Reclutamiento Estudiantil",
-                "type": "office",
-                "head": "Sohé Berríos Díaz",
-                "head_title": "Directora",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Asistente Administrativa III",
-                    "type": "position",
-                    "head": "Johanna Rosario",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Oficina de Servicios a Estudiantes con Impedimentos (OSEI)",
-                "type": "office",
-                "head": "Yeraldin Valerio González",
-                "head_title": "Directora",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Asistente Administrativa II",
-                    "type": "position",
-                    "head": "Terie Rey Berríos",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Programa Calidad de Vida",
-                "type": "program",
-                "head": "Vilma Santiago",
-                "head_title": "Coordinadora",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Coordinador de Actividades Deportivas",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Consejo General de Estudiantes",
-                "type": "council",
-                "head": "Frank Valentín Silva",
-                "head_title": "Asesor",
                 "initial_collapsed": true
               }
             ]
           },
           {
             "name": "Decanato de Administración",
-            "type": "deanery",
+            "type": "deanship",
             "head": "María M. Santiago Morales",
             "head_title": "Decana",
             "initial_collapsed": true,
             "sub_elements": [
               {
-                "name": "Gerencia de Capital Humano",
-                "type": "department",
+                "name": "Oficina de Cumplimiento de Auditorías",
+                "type": "office",
                 "initial_collapsed": true
               },
               {
-                "name": "Departamento de Finanzas",
-                "type": "department",
+                "name": "Servicios Auxiliares",
+                "type": "office",
                 "initial_collapsed": true
               },
               {
-                "name": "Departamento de Recursos Físicos",
-                "type": "department",
+                "name": "Oficina de Calidad Ambiental, Salud y Seguridad Ocupacional",
+                "type": "office",
                 "initial_collapsed": true
               },
               {
-                "name": "Oficina de Planificación y Diseño de Construcción",
+                "name": "Oficina de Finanzas",
+                "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Gerencia de Capital Humano",
+                "type": "office",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Programa de Reciclaje",
+                    "type": "project",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Programa de Aprendizaje Sostenido",
+                    "type": "project",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Oficina de Recursos Físicos",
+                "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Planificación, Diseño y Construcción",
                 "type": "office",
                 "initial_collapsed": true
               },
@@ -426,1365 +200,1233 @@
                 "name": "Oficina de Compras y Suministros",
                 "type": "office",
                 "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Seguridad y Vigilancia",
+                "type": "office",
+                "initial_collapsed": true
               }
             ]
           },
           {
-            "name": "Unidades Académicas",
-            "type": "academic_divisions",
+            "name": "Decanato de Investigación",
+            "type": "deanship",
+            "head": "Annabell C. Segarra Marrero",
+            "head_title": "Decana",
             "initial_collapsed": true,
             "sub_elements": [
               {
-                "name": "Escuela de Medicina",
-                "type": "school",
-                "head": "Deborah H. Silva, MD, FAAP, MEd",
-                "head_title": "Decana",
+                "name": "Finanzas de Investigación (Post-Award)",
+                "type": "division",
+                "head": "Danyarie Castro, MBA",
+                "head_title": "Dirección Auxiliar",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Recursos Humanos de Investigación",
+                "type": "division",
+                "head": "Ileana Pino, MA",
+                "head_title": "Dirección Administrativa y Dirección Auxiliar",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Desarrollo de Propuestas de Investigación (Pre-Award)",
+                "type": "division",
+                "head": "Carlos R. Camacho, AOR",
+                "head_title": "Dirección Auxiliar",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Apoyo y Desarrollo de la Investigación",
+                "type": "division",
+                "head": "Keylla Y. Rodriguez",
+                "head_title": "Administración de Proyectos",
+                "initial_collapsed": true
+              }
+            ]
+          },
+          {
+            "name": "Decanato de Estudiantes",
+            "type": "deanship",
+            "head": "Edna Pacheco Acosta, DrPH, MSc",
+            "head_title": "Decana",
+            "initial_collapsed": true,
+            "sub_elements": [
+              {
+                "name": "Administración",
+                "type": "unit",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Admisiones",
+                "type": "office",
+                "head": "Maribel Ortiz",
+                "head_title": "Directora",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Asociado de Estudiantes",
+                "type": "associate_deanship",
+                "head": "Vacante",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Asistencia Económica",
+                "type": "office",
+                "head": "Yolanda Rivera Rolón",
+                "head_title": "Directora",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Consejo General de Estudiantes",
+                "type": "governing_body",
+                "head": "Frank Valentín Silva",
+                "head_title": "Asesor",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Servicios a Estudiantes con Impedimentos (OSEI)",
+                "type": "office",
+                "head": "Yeraldin Valerio González",
+                "head_title": "Directora",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Programa Calidad de Vida",
+                "type": "project",
+                "head": "Vilma Santiago",
+                "head_title": "Coordinadora",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Coordinación de Actividades Deportivas",
+                "type": "unit",
+                "head": "Vacante",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Centro Estudiantil de Consejería y Sicología",
+                "type": "center",
+                "head": "Frank Valentín Silva",
+                "head_title": "Director",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Servicios Médicos a Estudiantes",
+                "type": "clinic",
+                "head": "Sohé Berríos Díaz",
+                "head_title": "Directora",
                 "initial_collapsed": true,
                 "sub_elements": [
                   {
-                    "name": "Decano Asociado de Asuntos Académicos",
-                    "type": "deanery",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Oficina de Currículo",
-                        "type": "office",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Centro de Destrezas Clínicas",
-                            "type": "committee",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Oficina de Desarrollo y Apoyo a Facultad",
-                            "type": "office",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Centro de Informática y Tecnología",
-                        "type": "office",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Oficina de Evaluación y Investigación en Educación Medica",
-                        "type": "office",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Decano Asociado de Asuntos Clinicos",
-                    "type": "deanery",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Affiliated Clinical Sites",
-                        "type": "center",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Decano Asociado Ciencias Biomedicas y Programas Graduados",
-                    "type": "deanery",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Programas Graduados",
-                        "type": "program_group",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Plan de Practica Medica Intramural",
-                        "type": "program",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Escuela de Medicina Clinica",
-                            "type": "program",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Hospital Cardiovascular",
-                            "type": "program",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Clinica Psiquitrica 9no Piso",
-                            "type": "clinic_group",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Hospital de la UPR, Dr. Federico Trilla",
-                            "type": "clinic_group",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "University District Hospita",
-                            "type": "clinic_group",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "ASEM",
-                            "type": "clinic_group",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Hospital Pediátrico Universitario",
-                            "type": "clinic_group",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Other",
-                            "type": "clinic_group",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Decano Asociado de Asuntos Académicos",
-                        "type": "deanery",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Decano Asociado de Auntos Facultativos",
-                        "type": "deanery",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Decano Asociado de Asuntos Estudiantiles",
-                        "type": "deanery",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Centro del Bienestar Estudiantil",
-                            "type": "office",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Consejería Académica",
-                            "type": "program",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Consejería Profesional",
-                            "type": "program",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Decano Asociado de Educación Médica Graduada",
-                        "type": "deanery",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Programa de Residencia",
-                            "type": "program",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Endowed Health Services Research Center",
-                        "type": "center",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Oficina de Desarrollo",
-                        "type": "office",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Access and Engagement Council",
-                        "type": "office",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Hispanic Center of Excellence",
-                        "type": "office",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Departamentos de Ciencias Básicas",
-                    "type": "department_group",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Microbiología y Zoología Médica",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Farmacología y Toxicología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Bioquímica",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Anatomía y Neurobiología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Fisiología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Departamentos Clínicos",
-                    "type": "department_group",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Anestesiología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Dermatología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Medicina Familiar",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Obstetricia y Ginecología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Patología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Medicina Física, Rehabilitación y Salud Deportiva",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Cirugía",
-                        "type": "department",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Neurocirugía",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Urología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Ortopedia",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Otorrinolaringología, Cabeza y Cuello",
-                            "type": "division",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Medicina de Emergencia",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Medicina Interna",
-                        "type": "department",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Cardiología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Endocrinología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Gastroenterología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Geriatría",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Hematología y Oncología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Enfermedades Infecciosas",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Medicina General",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Reumatología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Nefrología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Neurología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Neumología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Oftalmología",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Pediatría",
-                        "type": "department",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Pediatría General",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Cardiología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Endocrinología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Enfermedades Infecciosas",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Gastroenterología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Hematología y Oncología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Neurología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Nefrología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Neonatología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Genética",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Neumología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Cuidado Intensivo",
-                            "type": "division",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Reumatología",
-                            "type": "division",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Psiquiatría",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Ciencias Radiológicas",
-                        "type": "department",
-                        "initial_collapsed": true
-                      }
-                    ]
+                    "name": "Enfermería Generalista",
+                    "type": "office",
+                    "head": "Carolyn Domínguez",
+                    "initial_collapsed": true
                   }
                 ]
               },
               {
-                "name": "Escuela de Medicina Dental",
-                "type": "school",
-                "head": "Lidia M. Guerrero, DMD, FACS",
-                "head_title": "Decana",
+                "name": "Oficina de Promoción y Reclutamiento Estudiantil",
+                "type": "office",
+                "head": "Sohé Berríos Díaz",
+                "head_title": "Directora",
+                "initial_collapsed": true
+              }
+            ]
+          },
+          {
+            "name": "Facultad de Ciencias Biosociales y Escuela Graduada de Salud Pública",
+            "type": "school_faculty",
+            "head": "Edgardo Ruiz Cora, MPH, PhD",
+            "head_title": "Decano",
+            "initial_collapsed": true,
+            "sub_elements": [
+              {
+                "name": "Departamentos Académicos",
+                "type": "division",
                 "initial_collapsed": true,
                 "sub_elements": [
                   {
-                    "name": "SANUS PR",
-                    "type": "program",
-                    "head": "Dra. Elaine Págan",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Ayudante Ejecutivo de Decano para Administración",
-                    "type": "executive_assistant",
-                    "head": "Sr. Josué Vélez",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Centro de Informática y Recursos Educativos (CIRE)",
-                    "type": "office",
-                    "head": "Dr. Eliel Melón",
+                    "name": "Bioestadística y Epidemiología",
+                    "type": "department",
+                    "head": "Juan C. Reyes Pulliza, EdD",
                     "head_title": "Director",
                     "initial_collapsed": true
                   },
+                  {
+                    "name": "Salud Ambiental",
+                    "type": "department",
+                    "head": "Luis A. Bonilla Soto, PhD",
+                    "head_title": "Director",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Administración de Servicios de Salud",
+                    "type": "department",
+                    "head": "Marisol Peña Orellana, MS, EdD",
+                    "head_title": "Directora",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Desarrollo Humano",
+                    "type": "department",
+                    "head": "Ana M. Parrilla Rodríguez, MD",
+                    "head_title": "Directora",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Ciencias Sociales",
+                    "type": "department",
+                    "head": "Hiram V. Arroyo Acevedo, PhD",
+                    "head_title": "Director",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Auxiliar de Asuntos Estudiantiles",
+                "type": "associate_deanship",
+                "head": "Yiselly Vázquez Guzmán, MPHE, MA, CGG, MCHES, EdD",
+                "head_title": "Directora",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Académicos",
+                "type": "associate_deanship",
+                "head": "Ivelisse García Meléndez, MS, EdD",
+                "head_title": "Directora",
+                "initial_collapsed": true,
+                "sub_elements": [
                   {
                     "name": "División de Educación Continua y Estudios Profesionales",
-                    "type": "office",
-                    "head": "Dra. Lorna Rodriguez",
+                    "type": "division",
+                    "head": "Xionara Castillo Meléndez, MS",
                     "head_title": "Directora",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "Presupuesto: Centro de Investigación UPR-EMD",
+                    "name": "Oficina de Currículo y Evaluación",
                     "type": "office",
-                    "head": "Dr. Augusto Elías",
+                    "head": "Ivelisse M. García Meléndez, EdD",
+                    "head_title": "Directora",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Programas Doctorales en Salud Pública",
+                    "type": "division",
+                    "head": "Ivelisse M. García Meléndez, EdD",
+                    "head_title": "Directora",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Ayudantía Especial del Decanato",
+                "type": "office",
+                "head": "Juan J. Tejada Guzmán, MBA",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro de Informática",
+                    "type": "division",
+                    "head": "José Sobrino Delgado",
+                    "head_title": "Director",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Unidades Especiales de Investigación y Servicio",
+                "type": "division",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro para la Evaluación e Investigación Sociomédica",
+                    "type": "department",
+                    "head": "Edgardo Ruiz Cora, MPH, PhD",
                     "head_title": "Director",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "Decanato Asociado",
-                    "type": "executive_leadership",
-                    "head": "Dra. Arlene Sánchez",
-                    "head_title": "Decano Asociado Interino",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Departamento de Ciencias Restaurativas",
-                        "type": "department",
-                        "head": "Dra. Dunia Rodríguez",
-                        "head_title": "Directora Interina",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Sección de Prostodoncia",
-                            "type": "division",
-                            "head": "Dra. Magda Prats",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Sección de Operativa",
-                            "type": "division",
-                            "head": "Dr. Rafael Portela",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Departamento de Ciencias Ecológicas",
-                        "type": "department",
-                        "head": "Dra. Carla D. Rodríguez",
-                        "head_title": "Directora Interina",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Sección de Orto-Pedo",
-                            "type": "division",
-                            "head": "Dra. Carla D. Rodríguez",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Sección de Odontología Comunitaria",
-                            "type": "division",
-                            "head": "Dra. Alice Arroyo",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Departamento de Ciencias Quirúrgicas",
-                        "type": "department",
-                        "head": "Dra. Xiomara Rivera",
-                        "head_title": "Directora Interina",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Sección de Cirugía Oral",
-                            "type": "division",
-                            "head": "Dra. Elizabeth Orsini",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Sección de Biología Oral",
-                            "type": "division",
-                            "head": "Dr. Germán G. Salazar",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Sección de Ciencias Diagnósticas",
-                            "type": "division",
-                            "head": "Dra. Ginnette Izquierdo",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Sección de Endo-Perio",
-                            "type": "division",
-                            "head": "Dra. Teresa J. Irizarry",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Decanato Auxiliar para Educación Dental Graduada",
-                        "type": "deanery",
-                        "head": "Dra. Yolanda Heredia",
-                        "head_title": "Decana Auxiliar",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Cirugía Oral y Maxilofacial",
-                            "type": "program",
-                            "head": "Dr. Francisco L. Bermúdez",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Residencia en Odontología General",
-                            "type": "program",
-                            "head": "Dra. Alice M. Arroyo",
-                            "head_title": "Directora Interina",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Decana Auxiliar Interina para Asuntos Académicos",
-                        "type": "deanery",
-                        "head": "Dra. Gianna N. Piovanetti",
-                        "head_title": "Decana Auxiliar Interina",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Oficina de Currículo",
-                            "type": "department",
-                            "head": "Dr. Evaristo Delgado",
-                            "head_title": "Director",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Oficina de Avalúo Académico e Institucional",
-                            "type": "department",
-                            "head": "Dra. Gianna N. Piovanetti",
-                            "head_title": "Directora",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Oficina de Desarrollo de Facultad",
-                            "type": "department",
-                            "head": "Dra. Mitzy Perez",
-                            "head_title": "Directora",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Proyecto de Adquisicion de Instrumentos Dentales",
-                        "type": "project",
-                        "head": "Dra. Mitzy Perez",
-                        "head_title": "Directora"
-                      },
-                      {
-                        "name": "Decano Auxiliar para Investigación",
-                        "type": "deanery",
-                        "head": "Dr. Augusto Elías",
-                        "head_title": "Decano Auxiliar"
-                      },
-                      {
-                        "name": "Decana Auxiliar Interina para Talleres Cinicos",
-                        "type": "deanery",
-                        "head": "Dra. Najema Alí",
-                        "head_title": "Decana Auxiliar Interina",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Decana Auxiliar Interina para Asuntos Estudiantiles",
-                        "type": "deanery",
-                        "head": "Dra. Jocelyn A. Medina",
-                        "head_title": "Decana Auxiliar Interina",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Programa de Ubicación Avanzada",
-                            "type": "program",
-                            "head": "Dr. José R. Matos",
-                            "head_title": "Director",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Decana Auxiliar para Educación Dental Graduada",
-                        "type": "deanery",
-                        "head": "Dra. Yolanda Heredia",
-                        "head_title": "Decana Auxiliar",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Sistema de Salud NYU Langone",
-                            "type": "program",
-                            "initial_collapsed": true,
-                            "sub_elements": [
-                              {
-                                "name": "Endodoncia",
-                                "type": "program",
-                                "head": "Dr. Robert Goldberger",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Educación Avanzada en Odontología General",
-                                "type": "program",
-                                "head": "Dr. Addison Flores",
-                                "initial_collapsed": true
-                              }
-                            ]
-                          },
-                          {
-                            "name": "Cirugía Oral y Maxilofacial",
-                            "type": "program",
-                            "head": "Dr. Francisco L. Bermúdez",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Odontopediatría",
-                            "type": "program",
-                            "head": "Dr. Emilio Agrait",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Ortodoncia",
-                            "type": "program",
-                            "head": "Dr. José A. Morales",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Prostodoncia",
-                            "type": "program",
-                            "head": "Dr. Arturo L. Blanco",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Residencia en Odontología General",
-                            "type": "program",
-                            "head": "Dra. Alice M. Arroyo",
-                            "head_title": "Directora Interina",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Periodoncia",
-                            "type": "program",
-                            "head": "Dr. Marcelino Negrón",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Oficina de Desarrollo Institucional",
-                    "type": "office",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Escuela de Enfermería",
-                "type": "school",
-                "head": "Sherily Pereira Morales",
-                "head_title": "Decana Interina",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Decano Asociado de Asuntos Académicos",
-                    "type": "leadership",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Director del Departamento Académico",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Programas Académicos",
-                        "type": "program_group",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Bachillerato en Ciencias en Enfermería (BSN)",
-                            "type": "degree_program",
-                            "head": "Vacante",
-                            "head_title": "Director del Programa BSN",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Maestría en Ciencias en Enfermería (MSN)",
-                            "type": "degree_program",
-                            "head": "Vacante",
-                            "head_title": "Director del Programa MSN",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Doctorado en Práctica de Enfermería con Especialidad en Anestesia (DNP-SA)",
-                            "type": "degree_program",
-                            "head": "Vacante",
-                            "head_title": "Director del Programa DNP-SA",
-                            "initial_collapsed": true,
-                            "sub_elements": [
-                              {
-                                "name": "Director Asistente del Programa DNP-SA",
-                                "type": "position",
-                                "head": "Vacante",
-                                "initial_collapsed": true
-                              }
-                            ]
-                          },
-                          {
-                            "name": "Doctorado en Filosofía en Enfermería (Ph.D.)",
-                            "type": "degree_program",
-                            "head": "Vacante",
-                            "head_title": "Director del Programa Ph.D.",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Director de la Oficina de Evaluación",
-                        "type": "department",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Director del Centro de Simulación de Enfermería",
-                        "type": "department",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Coordinador del Centro de Simulación de Enfermería",
-                            "type": "position",
-                            "head": "Vacante",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Coordinador Clínico",
-                        "type": "position",
-                        "head": "Vacante",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Director de la División de Educación Continua y Oficina Profesional",
-                        "type": "department",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Director de Alcance Comunitario de Enfermería",
-                    "type": "department",
+                    "name": "Programa de Planificación Familiar",
+                    "type": "project",
+                    "head": "Ramón Sánchez Rodríguez, MD",
+                    "head_title": "Director",
                     "initial_collapsed": true
                   },
                   {
-                    "name": "Decano Asistente de Asuntos Estudiantiles",
-                    "type": "leadership",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Consejero",
-                        "type": "position",
-                        "head": "Vacante",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Decano Asistente de Investigación",
-                    "type": "leadership",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Director del Centro de Investigación y Práctica Basada en Evidencia",
-                        "type": "department",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Administrador",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  }
-                ]
-              },
-              {
-                "name": "Escuela de Farmacia",
-                "type": "school",
-                "head": "Wanda T. Maldonado Dávila",
-                "head_title": "Decana",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Decano Asociado de Asuntos Académicos",
-                    "type": "leadership",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "División de Evaluación de Currículum y Efectividad Institucional",
-                        "type": "division",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "División de Educación Continua y Estudios Profesionales",
-                        "type": "division",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Decano Asistente de Investigación y Programas de Postgrado",
-                    "type": "leadership",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Programa de Postgrado",
-                        "type": "program",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Decano Asistente de Asuntos Estudiantiles",
-                    "type": "leadership",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Administrador",
-                    "type": "position",
-                    "head": "Vacante",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Director de Desarrollo Institucional y Relaciones Externas",
-                    "type": "leadership",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Director del Departamento de Práctica de Farmacia",
-                    "type": "department",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Programas de Residencia en Farmacia",
-                        "type": "program",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Oficina de Educación Experiencial",
-                        "type": "office",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Centro de Información de Medicamentos e Investigación",
-                        "type": "center",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Museo de Farmacia y Jardín de Plantas Medicinales",
-                    "type": "facility",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Director del Departamento de Ciencias Farmacéuticas",
-                    "type": "department",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Unidad de Apoyo de Laboratorios",
-                        "type": "unit",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Laboratorios de Investigación",
-                        "type": "facility",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Laboratorio de Habilidades Farmacéuticas",
-                        "type": "facility",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "name": "Escuela de Profesiones de la Salud",
-                "type": "school",
-                "head": "Lourdes E. Soto de Laurido, Ed.D., MPHE, MHS honoris causa",
-                "head_title": "Decana",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Junta Asesora",
-                    "type": "advisory",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Comités Permanentes",
-                    "type": "committee_group",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficina de Asuntos Estudiantiles",
-                    "type": "office",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Clínicas de Salud",
-                    "type": "clinic_group",
-                    "initial_collapsed": true
-                  },
-                  {
-                    "name": "Oficina de Asuntos Académicos",
-                    "type": "office",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Departamento de Programas de Pregrado",
-                        "type": "department",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Oficina de Asuntos Administrativos",
-                            "type": "office",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Oficina de Recursos Externos",
-                            "type": "office",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Programas",
-                            "type": "program_group",
-                            "initial_collapsed": true,
-                            "sub_elements": [
-                              {
-                                "name": "Asistencia Dental con Funciones Expandidas",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Educación en Salud",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Ciencias de la Salud",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Tecnología Médica",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Tecnología de Medicina Nuclear",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Tecnología Oftálmica",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Tecnología Radiológica",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Tecnología Veterinaria",
-                                "type": "program",
-                                "initial_collapsed": true
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Departamento de Programas Graduados",
-                        "type": "department",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Oficina de Sistemas de Información y Recursos Educativos",
-                            "type": "office",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Programas",
-                            "type": "program_group",
-                            "initial_collapsed": true,
-                            "sub_elements": [
-                              {
-                                "name": "Administración de Información en Salud",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Audiología",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Ciencias en Laboratorio Clínico",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Citotecnología",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Internado en Dietética",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Patología del Habla-Lenguaje",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Terapia Física",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Terapia Ocupacional",
-                                "type": "program",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Investigación Clínica",
-                                "type": "program",
-                                "note": "Grado académico en conjunto con la Escuela de Medicina de UPR-MSC",
-                                "initial_collapsed": true
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "name": "División de Educación Continua y Estudios Profesionales",
-                        "type": "division",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Proyectos",
-                            "type": "project_group",
-                            "initial_collapsed": true,
-                            "sub_elements": [
-                              {
-                                "name": "Proyecto Interdisciplinario de Excelencia en Servicios (PIES)",
-                                "type": "project",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Instituto de Investigación para la Promoción de la Salud Global y Educación en Salud (IIPESAG)",
-                                "type": "project",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Centro de Estudios Avanzados en Emergencias Médicas (CEAEM)",
-                                "type": "project",
-                                "initial_collapsed": true
-                              },
-                              {
-                                "name": "Hispanos en Capacidad de Investigación (HIREC)",
-                                "type": "project",
-                                "note": "Grado académico en conjunto con la Escuela de Medicina de UPR-MSC",
-                                "initial_collapsed": true
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "name": "Escuela Graduada de Salud Pública",
-                "type": "school",
-                "head": "Edgardo Ruiz Cora, MPH, PhD",
-                "head_title": "Decano",
-                "initial_collapsed": true,
-                "sub_elements": [
-                  {
-                    "name": "Asistente Especial del Decano - Oficina de Administración",
-                    "type": "leadership",
-                    "head": "Juan J. Tejada Guzmán, MBA",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Centro de Informática",
-                        "type": "center",
-                        "head": "José Sobrino Delgado",
-                        "head_title": "Director",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Asuntos Académicos",
-                    "type": "office",
-                    "head": "Ivelisse García Meléndez, MS, EdD",
-                    "head_title": "Directora",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Unidades de Apoyo Académico",
-                        "type": "unit_group",
-                        "initial_collapsed": true,
-                        "sub_elements": [
-                          {
-                            "name": "Oficina de Currículo y Evaluación",
-                            "type": "office",
-                            "head": "Ivelisse M. García Meléndez, EdD",
-                            "head_title": "Directora",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "División de Educación Continua y Estudios Profesionales",
-                            "type": "division",
-                            "head": "Xionara Castillo Meléndez, MS",
-                            "head_title": "Directora",
-                            "initial_collapsed": true
-                          },
-                          {
-                            "name": "Programas Doctorales en Salud Pública",
-                            "type": "program",
-                            "head": "Ivelisse M. García Meléndez, EdD",
-                            "head_title": "Directora",
-                            "initial_collapsed": true
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Asuntos Estudiantiles",
-                    "type": "office",
-                    "head": "Yiselly Vázquez Guzmán, MPHE, MA, CGG, MCHES, EdD",
+                    "name": "Instituto de Discapacidades del Desarrollo",
+                    "type": "unit",
+                    "head": "Carol Salas Pagán, PsyD",
                     "head_title": "Directora",
                     "initial_collapsed": true
-                  },
-                  {
-                    "name": "Unidades Especiales de Investigación y Servicio",
-                    "type": "unit_group",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Centro para la Evaluación e Investigación Sociomédica",
-                        "type": "center",
-                        "head": "Edgardo Ruiz Cora, MPH, PhD",
-                        "head_title": "Director",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Programa de Planificación Familiar, Título X",
-                        "type": "program",
-                        "head": "Ramón Sánchez Rodríguez, MD",
-                        "head_title": "Director",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Instituto de Discapacidades del Desarrollo",
-                        "type": "institute",
-                        "head": "Carol Salas Pagán, PsyD",
-                        "head_title": "Directora",
-                        "initial_collapsed": true
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Departamentos",
-                    "type": "department_group",
-                    "initial_collapsed": true,
-                    "sub_elements": [
-                      {
-                        "name": "Bioestadística y Epidemiología",
-                        "type": "department",
-                        "head": "Juan C. Reyes Pulliza, EdD",
-                        "head_title": "Director",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Administración de Servicios de Salud",
-                        "type": "department",
-                        "head": "Marisol Peña Orellana, MS, EdD",
-                        "head_title": "Directora",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Ciencias Sociales",
-                        "type": "department",
-                        "head": "Hiram V. Arroyo Acevedo, PhD",
-                        "head_title": "Director",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Desarrollo Humano",
-                        "type": "department",
-                        "head": "Ana M. Parrilla Rodríguez, MD",
-                        "head_title": "Directora",
-                        "initial_collapsed": true
-                      },
-                      {
-                        "name": "Salud Ambiental",
-                        "type": "department",
-                        "head": "Luis A. Bonilla Soto, PhD",
-                        "head_title": "Director",
-                        "initial_collapsed": true
-                      }
-                    ]
                   }
                 ]
               }
             ]
           },
           {
-            "name": "Oficinas de Apoyo y Personal de Rectoría",
-            "type": "support_structure",
+            "name": "Escuela de Profesiones de la Salud",
+            "type": "school_faculty",
+            "head": "Lourdes E. Soto de Laurido, Ed.D., MPHE, MHS honoris causa",
+            "head_title": "Decana",
             "initial_collapsed": true,
             "sub_elements": [
               {
-                "name": "Presupuesto",
+                "name": "Oficina de Asuntos Académicos",
+                "type": "office",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "División de Educación Continua y Estudios Profesionales",
+                    "type": "division",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Oficina de Asuntos Administrativos",
                 "type": "office",
                 "initial_collapsed": true
               },
               {
-                "name": "Procuraduría Claustral",
+                "name": "Oficina de Recursos Externos",
                 "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Departamento de Programas Graduados",
+                "type": "department",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Audiología",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Ciencias en Laboratorio Clínico",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Investigación Clínica y Traslacional",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Citotecnología",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Internado en Dietética",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Manejo de Información en Salud",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Terapia Ocupacional",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Terapia Física",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Patología del Habla-Lenguaje",
+                    "type": "program",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Clínicas de Salud",
+                "type": "clinic",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Sistemas de Información y Recursos Educativos",
+                "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Proyectos",
+                "type": "project",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "CEAEM",
+                    "type": "project",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "FILIUS",
+                    "type": "project",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "HIREC",
+                    "type": "project",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "IIPSAG",
+                    "type": "project",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "PIES",
+                    "type": "project",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Oficina de Asuntos Estudiantiles",
+                "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Departamento de Programas Subgraduados",
+                "type": "department",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Asistencia Dental con Funciones Expandidas",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Educación en Salud y Promoción de la Salud",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Ciencias de la Salud",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Tecnología Médica",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Ciencias Radiológicas Multidisciplinarias",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Tecnología de Medicina Nuclear",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Tecnología Oftálmica",
+                    "type": "program",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Tecnología Veterinaria",
+                    "type": "program",
+                    "initial_collapsed": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Oficinas y Unidades Adscritas Directamente a Rectoría",
+            "type": "division",
+            "initial_collapsed": true,
+            "note": "Agrupación utilizada para distinguir en el organigrama las oficinas y unidades que responden directamente a Rectoría.",
+            "sub_elements": [
+              {
+                "name": "Junta de Donaciones Anatómicas",
+                "type": "unit",
+                "head": "Dra. Nivia L. Pérez Acevedo",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Presupuesto",
+                "type": "office",
+                "head": "Sra. Ivy K. Class Guzmán",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Unidad de Medicina Comparada",
+                "type": "unit",
+                "head": "Dr. Carlos A. Sariol Curbelo",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro de Recursos Animales",
+                    "type": "center",
+                    "head": "Dra. Chiara M. Román Cintrón",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Centro de Investigación de Primates de Puerto Rico",
+                    "type": "center",
+                    "head": "Dr. Marcos López Casillas",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Oficina de Contratos",
+                "type": "office",
+                "head": "Lcda. Rosa I. Martínez Addarich",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Sistemas de Información",
+                "type": "office",
+                "head": "Sr. José R. Hernández Torres",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Comité Institucional para el Cuidado y Uso de Animales (IACUC)",
+                "type": "unit",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Programa La Alianza",
+                "type": "project",
+                "head": "Dra. Evangelia Morou",
                 "initial_collapsed": true
               },
               {
                 "name": "Asesoría Legal",
+                "type": "unit",
+                "head": "Lcda. Melissa Reyes Pérez",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina para la Protección de Participantes Humanos en la Investigación (OPPHI/IRB)",
                 "type": "office",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Programa P.A.S.",
+                "type": "project",
+                "head": "Dr. Luis M. Sánchez Caso",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Prensa y Comunicaciones",
+                "type": "office",
+                "head": "Sra. Mariana Cobián Rodríguez",
                 "initial_collapsed": true
               },
               {
                 "name": "Procuraduría Estudiantil",
                 "type": "office",
+                "head": "Dr. Juan C. Soto Santiago",
                 "initial_collapsed": true
               },
               {
-                "name": "Junta de Donaciones Anatómicas",
-                "type": "committee",
+                "name": "Oficina de Título IX",
+                "type": "office",
+                "head": "Lcda. Yeralidine Valerio González",
                 "initial_collapsed": true
               },
               {
-                "name": "Junta Administrativa",
-                "type": "committee",
+                "name": "Proyecto U54/MD Anderson Cancer Center",
+                "type": "project",
+                "initial_collapsed": true
+              }
+            ]
+          },
+          {
+            "name": "Escuela de Medicina Dental",
+            "type": "school_faculty",
+            "head": "Lidia M. Guerrero, DMD, FACS",
+            "head_title": "Decana",
+            "initial_collapsed": true,
+            "sub_elements": [
+              {
+                "name": "Decanato Auxiliar para Investigación",
+                "type": "office",
+                "head": "Dr. Augusto Elías",
+                "head_title": "Decano Auxiliar",
                 "initial_collapsed": true
               },
               {
-                "name": "Prensa y Comunicaciones",
+                "name": "Decanato Auxiliar para Educación Dental Graduada",
+                "type": "division",
+                "head": "Dra. Yolanda Heredia",
+                "head_title": "Decana Auxiliar",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Residencia en Odontología General",
+                    "type": "department",
+                    "head": "Dra. Alice M. Arroyo",
+                    "head_title": "Directora Interina",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Cirugía Oral y Maxilofacial",
+                    "type": "department",
+                    "head": "Dr. Francisco L. Bermúdez",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Ortodoncia",
+                    "type": "department",
+                    "head": "Dr. José A. Morales",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Odontopediatría",
+                    "type": "department",
+                    "head": "Dr. Emilio Agrait",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Periodoncia",
+                    "type": "department",
+                    "head": "Dr. Marcelino Negrón",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Prostodoncia",
+                    "type": "department",
+                    "head": "Dr. Arturo L. Blanco",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Proyecto de Adquisición de Instrumentos Dentales",
+                "type": "project",
+                "head": "Dra. Mitzy Perez",
+                "head_title": "Directora",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Departamento de Ciencias Ecológicas",
+                "type": "department",
+                "head": "Dra. Carla D. Rodríguez",
+                "head_title": "Directora Interina",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Sección de Odontología Comunitaria",
+                    "type": "division",
+                    "head": "Dra. Alice Arroyo",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Sección de Ortodoncia y Odontopediatría",
+                    "type": "division",
+                    "head": "Dra. Carla D. Rodríguez",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Departamento de Ciencias Restaurativas",
+                "type": "department",
+                "head": "Dra. Dunia Rodríguez",
+                "head_title": "Directora Interina",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Sección de Odontología Operativa",
+                    "type": "division",
+                    "head": "Dr. Rafael Portela",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Sección de Prostodoncia",
+                    "type": "division",
+                    "head": "Dra. Magda Prats",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Departamento de Ciencias Quirúrgicas",
+                "type": "department",
+                "head": "Dra. Xiomara Rivera",
+                "head_title": "Directora Interina",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Sección de Ciencias Diagnósticas",
+                    "type": "division",
+                    "head": "Dra. Ginnette Izquierdo",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Sección de Endodoncia y Periodoncia",
+                    "type": "division",
+                    "head": "Dra. Teresa J. Irizarry",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Sección de Biología Oral",
+                    "type": "division",
+                    "head": "Dr. Germán G. Salazar",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Sección de Cirugía Oral",
+                    "type": "division",
+                    "head": "Dra. Elizabeth Orsini",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Auxiliar Interino para Asuntos Académicos",
+                "type": "office",
+                "head": "Dra. Gianna N. Piovanetti",
+                "head_title": "Decana Auxiliar Interina",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Oficina de Avalúo Académico e Institucional",
+                    "type": "office",
+                    "head": "Dra. Gianna N. Piovanetti",
+                    "head_title": "Directora",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Oficina de Currículo",
+                    "type": "office",
+                    "head": "Dr. Evaristo Delgado",
+                    "head_title": "Director",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Oficina de Desarrollo de Facultad",
+                    "type": "office",
+                    "head": "Dra. Mitzy Perez",
+                    "head_title": "Directora",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Auxiliar Interino para Talleres Clínicos",
+                "type": "office",
+                "head": "Dra. Najema Alí",
+                "head_title": "Decana Auxiliar Interina",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Auxiliar Interino para Asuntos Estudiantiles",
+                "type": "office",
+                "head": "Dra. Jocelyn A. Medina",
+                "head_title": "Decana Auxiliar Interina",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Programa de Ubicación Avanzada",
+                    "type": "program",
+                    "head": "Dr. José R. Matos",
+                    "head_title": "Director",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "NYU Langone Health",
+                "type": "office",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Educación Avanzada en Odontología General",
+                    "type": "department",
+                    "head": "Dr. Addison Flores",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Endodoncia",
+                    "type": "department",
+                    "head": "Dr. Robert Goldberger",
+                    "initial_collapsed": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Escuela de Medicina",
+            "type": "school_faculty",
+            "head": "Deborah H. Silva, MD, FAAP, MEd",
+            "head_title": "Decana",
+            "initial_collapsed": true,
+            "sub_elements": [
+              {
+                "name": "Access and Engagement Council",
+                "type": "unit",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Académicos",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Oficina de Acreditación",
+                    "type": "office",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Centro de Informática y Tecnología",
+                    "type": "center",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Oficina de Currículo",
+                    "type": "office",
+                    "initial_collapsed": true,
+                    "sub_elements": [
+                      {
+                        "name": "Centro de Destrezas Clínicas",
+                        "type": "center",
+                        "initial_collapsed": true
+                      },
+                      {
+                        "name": "Oficina de Apoyo y Desarrollo de Facultad",
+                        "type": "office",
+                        "initial_collapsed": true
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Oficina de Evaluación e Investigación en Educación Médica",
+                    "type": "office",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Administrativos",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro Médico Académico Metro y Noreste",
+                    "type": "center",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Asociado de Ciencias Biomédicas y Programas Graduados",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Programa de Estudios Graduados",
+                    "type": "program",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Clínicos",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Affiliated Clinical Sites",
+                    "type": "unit",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Asociado de Asuntos de Facultad",
+                "type": "associate_deanship",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Asociado de Educación Médica Graduada",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Programas de Residencia",
+                    "type": "program",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Estudiantiles",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro de Bienestar",
+                    "type": "center",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Endowed Health Sciences Research Center",
+                "type": "center",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Plan de Práctica Médica Intramural",
+                "type": "unit",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Oficina de Desarrollo",
                 "type": "office",
                 "initial_collapsed": true
               },
               {
-                "name": "Senado Académico",
-                "type": "governing_body",
-                "head": "Raul Rivera González",
-                "head_title": "Presidente",
+                "name": "Clínicas de la Escuela de Medicina",
+                "type": "clinic",
                 "initial_collapsed": true
               },
               {
-                "name": "Centro de Primates",
-                "type": "research_facility",
+                "name": "Departamentos de Ciencias Básicas",
+                "type": "department_group",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Anatomía y Neurobiología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Bioquímica",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Microbiología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Farmacología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Fisiología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Departamentos Clínicos",
+                "type": "department_group",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Anestesiología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Dermatología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Medicina de Emergencia",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Medicina de Familia",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Medicina Interna",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Obstetricia y Ginecología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Oftalmología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Patología",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Pediatría",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Medicina Física, Rehabilitación y Salud Deportiva",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Psiquiatría",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Ciencias Radiológicas",
+                    "type": "department",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Cirugía",
+                    "type": "department",
+                    "initial_collapsed": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Escuela de Enfermería",
+            "type": "school_faculty",
+            "head": "Sherily Pereira Morales",
+            "head_title": "Decana Interina",
+            "initial_collapsed": true,
+            "sub_elements": [
+              {
+                "name": "Oficina Administrativa",
+                "type": "office",
+                "head": "Vacante",
                 "initial_collapsed": true
               },
               {
-                "name": "Ayuda y Servicios al Personal",
-                "type": "service",
+                "name": "Decanato Auxiliar de Investigación",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Centro de Investigación y Práctica Basada en Evidencia",
+                    "type": "center",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Auxiliar de Asuntos Estudiantiles",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Consejería",
+                    "type": "office",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Académicos",
+                "type": "associate_deanship",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Departamento Académico",
+                    "type": "department",
+                    "initial_collapsed": true,
+                    "sub_elements": [
+                      {
+                        "name": "Programa BSN",
+                        "type": "program",
+                        "head": "Vacante",
+                        "head_title": "Director del Programa BSN",
+                        "initial_collapsed": true
+                      },
+                      {
+                        "name": "Programa DNP-SA",
+                        "type": "program",
+                        "head": "Vacante",
+                        "head_title": "Director del Programa DNP-SA",
+                        "initial_collapsed": true,
+                        "sub_elements": [
+                          {
+                            "name": "Dirección Auxiliar del Programa DNP-SA",
+                            "type": "unit",
+                            "head": "Dr. Jorge Hernández",
+                            "initial_collapsed": true
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Programa MSN",
+                        "type": "program",
+                        "head": "Vacante",
+                        "head_title": "Director del Programa MSN",
+                        "initial_collapsed": true
+                      },
+                      {
+                        "name": "Programa PhD",
+                        "type": "program",
+                        "head": "Vacante",
+                        "head_title": "Director del Programa Ph.D.",
+                        "initial_collapsed": true
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Oficina de Avalúo",
+                    "type": "office",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Coordinación Clínica",
+                    "type": "unit",
+                    "head": "Vacante",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "División de Educación Continua y Ofrecimientos Profesionales",
+                    "type": "division",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Centro de Simulación de Enfermería",
+                    "type": "center",
+                    "initial_collapsed": true,
+                    "sub_elements": [
+                      {
+                        "name": "Coordinación del Centro de Simulación de Enfermería",
+                        "type": "unit",
+                        "head": "Vacante",
+                        "initial_collapsed": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Alcance Comunitario de Enfermería",
+                "type": "unit",
+                "initial_collapsed": true
+              }
+            ]
+          },
+          {
+            "name": "Escuela de Farmacia",
+            "type": "school_faculty",
+            "head": "Wanda T. Maldonado Dávila",
+            "head_title": "Decana",
+            "initial_collapsed": true,
+            "sub_elements": [
+              {
+                "name": "Administración",
+                "type": "unit",
+                "head": "Vacante",
                 "initial_collapsed": true
               },
               {
-                "name": "Sistemas de Información",
+                "name": "Decanato Auxiliar de Investigación y Programas Graduados",
+                "type": "associate_deanship",
+                "head": "Dr. Jorge Duconge",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Programa Graduado",
+                    "type": "program",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Decanato Auxiliar de Asuntos Estudiantiles",
+                "type": "associate_deanship",
+                "head": "Dr. Sacha Rivera",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Decanato Asociado de Asuntos Académicos",
+                "type": "associate_deanship",
+                "head": "Dr. Edna Almodovar",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "División de Educación Continua y Estudios Profesionales",
+                    "type": "division",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "División de Evaluación de Currículo y Efectividad Institucional",
+                    "type": "division",
+                    "head": "Dr. Jonathan Hernandez",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Dirección de Desarrollo Institucional y Relaciones Externas",
+                "type": "unit",
+                "initial_collapsed": true
+              },
+              {
+                "name": "Departamento de Ciencias Farmacéuticas",
                 "type": "department",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Unidad de Apoyo de Laboratorios",
+                    "type": "division",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Laboratorios de Destrezas de Farmacia",
+                    "type": "laboratory",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Laboratorio de Investigación",
+                    "type": "laboratory",
+                    "initial_collapsed": true
+                  }
+                ]
+              },
+              {
+                "name": "Museo de Farmacia y Jardín de Plantas Medicinales",
+                "type": "unit",
                 "initial_collapsed": true
               },
               {
-                "name": "Secretario Ejecutivo",
-                "type": "position",
-                "head": "Raul Rivera González",
-                "initial_collapsed": true
+                "name": "Departamento de Práctica de Farmacia",
+                "type": "department",
+                "head": "Dr. Frances Rodriguez",
+                "initial_collapsed": true,
+                "sub_elements": [
+                  {
+                    "name": "Oficina de Educación Experiencial",
+                    "type": "office",
+                    "initial_collapsed": true
+                  },
+                  {
+                    "name": "Programa de Residencia",
+                    "type": "program",
+                    "initial_collapsed": true
+                  }
+                ]
               }
             ]
           }
