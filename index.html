@@ -101,281 +101,940 @@
         <style>
             :root {
                 --bg-color: #f4f4f4;
-                --node-bg: #ffffff;
+                --surface: #ffffff;
                 --text-primary: #1a1a1a;
-                --text-secondary: #757575;
+                --text-secondary: #636363;
                 --accent-color: #ff6400;
+                --accent-text: #b04400;
+                --accent-tint: #fff1e8;
                 --line-color: #c0c0c0;
+                --hairline: #e4e4e4;
+                --cat-leadership: #257de0;
+                --cat-academic: #a83a8c;
+                --cat-program: #00a07f;
+                --cat-office: #8a8a8a;
                 --font-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            [hidden] {
+                display: none !important;
             }
 
             body {
                 margin: 0;
-                padding: 0;
-                background-color: var(--bg-color);
-                font-family: var(--font-stack);
-                overflow: hidden;
-                width: 100vw;
                 height: 100vh;
-            }
-
-            /* Shared frosted glass style */
-            .glass-panel {
-                background-color: rgba(244, 244, 244, 0.75);
-                backdrop-filter: blur(4px);
-                -webkit-backdrop-filter: blur(4px);
-                border: 1px solid rgba(255, 255, 255, 0.5);
-                border-radius: 8px;
-                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            }
-
-            header {
-                position: fixed;
-                top: 24px;
-                left: 24px;
-                width: 380px;
-                padding: 20px;
-                z-index: 100;
-                pointer-events: none;
-                display: flex;
-                align-items: center;
-                gap: 16px;
-            }
-
-            footer {
-                position: fixed;
-                bottom: 24px;
-                right: 24px;
-                padding: 12px 16px;
-                z-index: 100;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-end;
-                gap: 4px;
-            }
-
-            footer p {
-                margin: 0;
-                font-size: 11px;
-                color: var(--text-secondary);
-                line-height: 1.4;
-            }
-
-            footer a {
+                height: 100dvh;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-rows: auto minmax(0, 1fr) auto;
+                grid-template-areas:
+                    "header header"
+                    "main details"
+                    "footer footer";
+                background-color: var(--bg-color);
                 color: var(--text-primary);
-                text-decoration: none;
-                font-weight: 600;
-                transition: color 0.2s ease;
+                font-family: var(--font-stack);
+                font-size: 13px;
+                line-height: 1.35;
             }
 
-            footer a:hover {
-                color: var(--accent-color);
-                text-decoration: underline;
+            button,
+            input {
+                font: inherit;
+                color: inherit;
             }
 
-            .header-logo {
-                width: 60px;
-                height: 60px;
-                flex-shrink: 0;
+            button {
+                border: none;
+                background: none;
+                padding: 0;
+                cursor: pointer;
+                text-align: left;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--accent-color);
+                outline-offset: 1px;
+            }
+
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            /* Header */
+            header {
+                grid-area: header;
                 display: flex;
                 align-items: center;
-                justify-content: center;
+                gap: 12px 24px;
+                padding: 10px 20px;
+                background: var(--surface);
+                border-bottom: 1px solid var(--hairline);
+                z-index: 20;
             }
 
-            .header-logo img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-            }
-
-            .header-text {
+            .brand {
                 display: flex;
-                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                min-width: 0;
+            }
+
+            .brand img {
+                width: 44px;
+                height: 44px;
+                flex-shrink: 0;
             }
 
             h1 {
-                font-size: 18px;
+                font-size: 17px;
                 font-weight: 700;
-                margin: 0 0 4px 0;
-                color: var(--text-primary);
-                letter-spacing: -0.01em;
                 line-height: 1.2;
+                letter-spacing: -0.01em;
+                margin: 0 0 2px;
             }
 
-            h2 {
-                font-size: 13px;
-                font-weight: 400;
+            .brand p {
                 margin: 0;
+                font-size: 12px;
                 color: var(--text-secondary);
-                line-height: 1.4;
             }
 
-            /* Language Toggle */
-            .lang-toggle {
-                position: fixed;
-                top: 24px;
-                right: 24px;
-                padding: 6px;
-                z-index: 100;
+            .search {
+                position: relative;
+                flex: 1 1 320px;
+                max-width: 480px;
+                margin-left: auto;
+            }
+
+            .search input {
+                width: 100%;
+                height: 38px;
+                padding: 0 12px;
+                font-size: 14px;
+                background: var(--bg-color);
+                border: 1px solid var(--line-color);
+                border-radius: 6px;
+            }
+
+            .search input::placeholder {
+                color: var(--text-secondary);
+                opacity: 1;
+            }
+
+            .results {
+                position: absolute;
+                top: calc(100% + 6px);
+                left: 0;
+                right: 0;
+                max-height: min(60vh, 460px);
+                overflow-y: auto;
+                margin: 0;
+                padding: 4px;
+                list-style: none;
+                background: var(--surface);
+                border: 1px solid var(--line-color);
+                border-radius: 8px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+            }
+
+            .results li {
+                padding: 8px 10px;
+                border-radius: 5px;
+            }
+
+            .results [role="option"] {
+                cursor: pointer;
+            }
+
+            .results [aria-selected="true"] {
+                background: var(--accent-tint);
+            }
+
+            .result-name {
+                font-weight: 600;
+            }
+
+            .result-meta {
+                font-size: 12px;
+                color: var(--text-secondary);
+            }
+
+            .segmented {
                 display: flex;
-                gap: 4px;
+                flex-shrink: 0;
+                padding: 3px;
+                background: var(--bg-color);
+                border-radius: 7px;
             }
 
-            .lang-btn {
-                padding: 8px 14px;
+            .segmented button {
+                padding: 7px 12px;
                 font-size: 12px;
                 font-weight: 600;
-                font-family: var(--font-stack);
-                border: none;
-                border-radius: 4px;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                background: transparent;
                 color: var(--text-secondary);
+                border-radius: 5px;
+                text-align: center;
             }
 
-            .lang-btn:hover {
+            .segmented button:hover {
                 color: var(--text-primary);
             }
 
-            .lang-btn.active {
+            .segmented button[aria-pressed="true"] {
                 background: var(--text-primary);
-                color: var(--node-bg);
+                color: var(--surface);
             }
 
-            /* Chart styles */
-            svg {
-                width: 100%;
+            /* Main area */
+            main {
+                grid-area: main;
+                position: relative;
+                min-width: 0;
+                min-height: 0;
+            }
+
+            .dot {
+                display: inline-block;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                flex-shrink: 0;
+                background: var(--cat);
+            }
+
+            [data-cat="leadership"] {
+                --cat: var(--cat-leadership);
+            }
+            [data-cat="academic"] {
+                --cat: var(--cat-academic);
+            }
+            [data-cat="program"] {
+                --cat: var(--cat-program);
+            }
+            [data-cat="office"] {
+                --cat: var(--cat-office);
+            }
+
+            /* Directory */
+            #directory {
                 height: 100%;
-                cursor: grab;
+                overflow-y: auto;
+                background: var(--surface);
             }
 
-            svg:active {
+            .dir-row,
+            .dir-head {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 220px minmax(0, 340px);
+                gap: 16px;
+                align-items: center;
+                padding: 0 20px;
+            }
+
+            .dir-head {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+                min-height: 38px;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-secondary);
+                background: var(--surface);
+                border-bottom: 1px solid var(--line-color);
+            }
+
+            .dir-actions {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .text-btn {
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--accent-text);
+                padding: 4px 0;
+            }
+
+            .text-btn:hover {
+                text-decoration: underline;
+            }
+
+            #dir-tree,
+            #dir-tree ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            #dir-tree {
+                padding-bottom: 24px;
+            }
+
+            .dir-row {
+                min-height: 31px;
+                border-bottom: 1px solid var(--hairline);
+                cursor: pointer;
+                scroll-margin: 44px 0 12px;
+            }
+
+            .dir-row:hover {
+                background: #fafafa;
+            }
+
+            .dir-row.on-path .dir-name {
+                color: var(--accent-text);
+            }
+
+            .dir-row.selected {
+                background: var(--accent-tint);
+                box-shadow: inset 3px 0 0 var(--accent-color);
+            }
+
+            .dir-unit {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                min-width: 0;
+                padding-left: calc(var(--depth) * 22px);
+            }
+
+            .twisty {
+                width: 24px;
+                height: 24px;
+                flex-shrink: 0;
+                display: grid;
+                place-items: center;
+                border-radius: 4px;
+                color: var(--text-secondary);
+            }
+
+            button.twisty:hover {
+                background: var(--hairline);
+            }
+
+            .twisty svg {
+                width: 10px;
+                height: 10px;
+                transition: transform 0.15s ease;
+            }
+
+            .twisty[aria-expanded="true"] svg {
+                transform: rotate(90deg);
+            }
+
+            .dir-name {
+                padding: 5px 0;
+            }
+
+            .has-children > .dir-row .dir-name {
+                font-weight: 600;
+            }
+
+            .dir-count {
+                margin-left: 6px;
+                font-size: 12px;
+                color: var(--text-secondary);
+                font-variant-numeric: tabular-nums;
+            }
+
+            .dir-type {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+                color: var(--text-secondary);
+            }
+
+            .dir-person {
+                padding: 5px 0;
+            }
+
+            .dir-person span {
+                color: var(--text-secondary);
+            }
+
+            /* Chart */
+            #chart {
+                position: relative; /* so it clips the stage */
+                height: 100%;
+                overflow: hidden;
+                overflow: clip;
+                cursor: grab;
+                touch-action: none;
+                user-select: none;
+                -webkit-user-select: none;
+            }
+
+            #chart:active {
                 cursor: grabbing;
             }
 
-            .node rect {
-                fill: var(--node-bg);
-                stroke: var(--line-color);
-                stroke-width: 1px;
-                transition:
-                    stroke 0.2s ease,
-                    filter 0.2s ease;
+            #stage {
+                position: absolute;
+                top: 0;
+                left: 0;
+                transform-origin: 0 0;
             }
 
-            .node:hover rect {
-                stroke: var(--text-primary);
-                filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
-            }
-
-            .node-content-wrapper {
-                width: 100%;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                padding: 0 16px;
-                box-sizing: border-box;
+            #links {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: visible;
                 pointer-events: none;
             }
 
-            .node-role {
-                font-size: 13px;
+            #links path {
+                fill: none;
+                stroke: var(--line-color);
+                stroke-width: 1.5px;
+            }
+
+            #links path.on-path {
+                stroke: var(--accent-color);
+                stroke-width: 2.5px;
+            }
+
+            .card {
+                position: absolute;
+                width: 288px;
+                height: 68px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 0 12px 0 16px;
+                background: var(--surface);
+                border: 1px solid #dcdcdc;
+                border-radius: 6px;
+                cursor: pointer;
+                overflow: hidden;
+            }
+
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: 0 auto 0 0;
+                width: 5px;
+                background: var(--cat);
+            }
+
+            .card:hover {
+                border-color: var(--text-primary);
+            }
+
+            .card.on-path {
+                border-color: var(--accent-color);
+            }
+
+            .card.selected {
+                background: var(--accent-tint);
+                box-shadow: 0 0 0 1px var(--accent-color);
+            }
+
+            .card-text {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .card-name {
                 font-weight: 600;
-                color: var(--text-primary);
-                line-height: 1.25;
-                margin-bottom: 2px;
-                white-space: normal;
+                line-height: 1.2;
                 overflow: hidden;
                 display: -webkit-box;
                 -webkit-line-clamp: 3;
                 -webkit-box-orient: vertical;
             }
 
-            .node-person {
+            .card-person {
+                margin-top: 2px;
                 font-size: 11px;
-                font-weight: 400;
+                line-height: 1.25;
                 color: var(--text-secondary);
-                margin-top: 4px;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
 
-            .node-circle {
-                cursor: pointer;
-                transition: all 0.2s ease;
+            .card-toggle {
+                flex-shrink: 0;
+                min-width: 32px;
+                padding: 6px 8px;
+                font-size: 12px;
+                font-weight: 600;
+                text-align: center;
+                font-variant-numeric: tabular-nums;
+                border-radius: 14px;
+                background: var(--bg-color);
             }
 
-            .node-circle:hover {
-                transform: scale(1.2);
+            .card-toggle:hover {
+                background: var(--hairline);
             }
 
-            .link {
-                fill: none;
-                stroke: var(--line-color);
-                stroke-width: 1.5px;
+            .card[aria-expanded="true"] .card-toggle {
+                background: var(--text-primary);
+                color: var(--surface);
             }
 
-            #loading {
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                font-size: 14px;
+            .zoom-controls {
+                position: absolute;
+                right: 16px;
+                bottom: 16px;
+                display: flex;
+                background: var(--surface);
+                border: 1px solid var(--line-color);
+                border-radius: 7px;
+                overflow: hidden;
+            }
+
+            .zoom-controls button {
+                min-width: 38px;
+                height: 36px;
+                padding: 0 12px;
+                font-size: 12px;
+                font-weight: 600;
+                text-align: center;
+            }
+
+            .zoom-controls button + button {
+                border-left: 1px solid var(--hairline);
+            }
+
+            .zoom-controls button:hover {
+                background: var(--bg-color);
+            }
+
+            .zoom-controls :focus-visible {
+                outline-offset: -3px;
+            }
+
+            /* Details */
+            #details {
+                grid-area: details;
+                width: 340px;
+                overflow-y: auto;
+                padding: 18px 20px 24px;
+                background: var(--surface);
+                border-left: 1px solid var(--hairline);
+            }
+
+            .details-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 12px;
                 color: var(--text-secondary);
             }
 
-            #error-msg {
-                display: none;
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                background: white;
-                padding: 30px;
-                border-left: 4px solid var(--accent-color);
-                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-                max-width: 400px;
+            .details-type {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            #details h2 {
+                margin: 10px 0 16px;
+                font-size: 19px;
+                line-height: 1.25;
+                letter-spacing: -0.01em;
+                text-wrap: balance;
+            }
+
+            #details h3 {
+                margin: 20px 0 4px;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+
+            #details p {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            #details .muted {
+                color: var(--text-secondary);
+            }
+
+            #details ul,
+            #details ol {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            #details li button {
+                width: 100%;
+                padding: 6px 0;
+                border-bottom: 1px solid var(--hairline);
+            }
+
+            #details li button:hover {
+                color: var(--accent-text);
+            }
+
+            /* Footer */
+            footer {
+                grid-area: footer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px 24px;
+                padding: 8px 20px;
+                font-size: 12px;
+                color: var(--text-secondary);
+                background: var(--surface);
+                border-top: 1px solid var(--hairline);
+            }
+
+            footer p {
+                margin: 0;
+                white-space: nowrap;
+            }
+
+            .legend {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 18px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .legend li {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+            .message {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-content: center;
+                padding: 24px;
+                text-align: center;
+                color: var(--text-secondary);
+                background: var(--bg-color);
+                z-index: 5;
+            }
+
+            .message h2 {
+                margin: 0 0 6px;
+                font-size: 17px;
+                color: var(--text-primary);
+            }
+
+            .message p {
+                margin: 0 0 4px;
+            }
+
+            @media (max-width: 1100px) {
+                .brand p {
+                    display: none;
+                }
+
+                .dir-row,
+                .dir-head {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+                }
+
+                .dir-type,
+                .dir-head > :nth-child(2) {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 760px) {
+                body {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-rows: auto minmax(0, 1fr) auto auto;
+                    grid-template-areas: "header" "main" "details" "footer";
+                }
+
+                header {
+                    flex-wrap: wrap;
+                    padding: 10px 16px;
+                }
+
+                .brand {
+                    flex: 1;
+                }
+
+                .brand img {
+                    width: 34px;
+                    height: 34px;
+                }
+
+                h1 {
+                    font-size: 15px;
+                    margin: 0;
+                }
+
+                .search {
+                    order: 3;
+                    flex-basis: 100%;
+                    max-width: none;
+                }
+
+                /* 16px stops iOS from zooming the page on focus */
+                .search input {
+                    height: 42px;
+                    font-size: 16px;
+                }
+
+                .view-switch {
+                    order: 4;
+                    width: 100%;
+                }
+
+                .view-switch button {
+                    flex: 1;
+                }
+
+                .dir-row,
+                .dir-head {
+                    display: block;
+                    padding: 0 16px;
+                }
+
+                .dir-head {
+                    padding: 6px 16px;
+                }
+
+                .dir-head > :nth-child(3) {
+                    display: none;
+                }
+
+                .dir-row {
+                    padding-top: 5px;
+                    padding-bottom: 7px;
+                }
+
+                .dir-unit {
+                    padding-left: calc(var(--depth) * 14px);
+                }
+
+                .twisty {
+                    width: 32px;
+                    height: 32px;
+                }
+
+                .dir-person {
+                    padding: 0 0 0 calc(var(--depth) * 14px + 36px);
+                    font-size: 12px;
+                }
+
+                .dir-person:empty {
+                    display: none;
+                }
+
+                #details {
+                    width: auto;
+                    max-height: 46dvh;
+                    padding: 14px 16px 18px;
+                    border-left: none;
+                    border-top: 1px solid var(--line-color);
+                    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+                }
+
+                footer {
+                    padding: 6px 16px;
+                }
+
+                .legend {
+                    display: none;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    transition: none !important;
+                }
+            }
+
+            /* Printing always gives the full directory, whatever is on screen */
+            @media print {
+                body {
+                    display: block;
+                    height: auto;
+                    background: none;
+                    font-size: 10px;
+                }
+
+                .search,
+                .segmented,
+                .dir-actions button,
+                .twisty,
+                .legend,
+                .message,
+                #chart-view,
+                #details {
+                    display: none !important;
+                }
+
+                #directory,
+                #dir-tree ul {
+                    display: block !important;
+                    height: auto;
+                    overflow: visible;
+                }
+
+                .dir-row,
+                .dir-head {
+                    display: grid;
+                    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+                    padding: 0;
+                    min-height: 0;
+                    position: static;
+                    break-inside: avoid;
+                }
+
+                .dir-type,
+                .dir-head > :nth-child(2) {
+                    display: none;
+                }
+
+                .dir-row.selected {
+                    background: none;
+                    box-shadow: none;
+                }
+
+                .dir-row.on-path .dir-name {
+                    color: inherit;
+                }
+
+                .dir-name,
+                .dir-person {
+                    padding: 2px 0;
+                }
+
+                .dir-count,
+                footer {
+                    font-size: inherit;
+                }
+
+                header,
+                footer {
+                    padding: 8px 0;
+                }
             }
         </style>
     </head>
     <body>
-        <header class="glass-panel">
-            <div class="header-logo">
-                <img src="assets/logos/RCM-UPR-logo.svg" alt="RCM Logo" />
+        <header>
+            <div class="brand">
+                <img src="assets/logos/RCM-UPR-logo.svg" alt="" />
+                <div>
+                    <h1 data-i18n="title">Recinto de Ciencias Médicas</h1>
+                    <p data-i18n="subtitle">
+                        Estructura Organizacional Académica y Administrativa
+                    </p>
+                </div>
             </div>
-            <div class="header-text">
-                <h1 id="header-title">Recinto de Ciencias Médicas</h1>
-                <h2 id="header-subtitle">
-                    Estructura Organizacional Académica y Administrativa
-                </h2>
+
+            <div class="search" role="search">
+                <input
+                    id="search"
+                    type="text"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="results"
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+                <ul id="results" class="results" role="listbox" hidden></ul>
+            </div>
+
+            <div class="segmented view-switch" role="group" id="view-switch">
+                <button data-view="directory" data-i18n="directory">
+                    Directorio
+                </button>
+                <button data-view="chart" data-i18n="chart">Organigrama</button>
+            </div>
+
+            <div class="segmented" role="group" id="lang-switch">
+                <button data-lang="es" lang="es" aria-label="Español">ES</button>
+                <button data-lang="en" lang="en" aria-label="English">EN</button>
             </div>
         </header>
 
-        <nav class="lang-toggle glass-panel">
-            <button class="lang-btn active" data-lang="es">ES</button>
-            <button class="lang-btn" data-lang="en">EN</button>
-        </nav>
+        <main>
+            <div id="directory" hidden>
+                <div class="dir-head">
+                    <div class="dir-actions">
+                        <span data-i18n="unit">Unidad</span>
+                        <button
+                            class="text-btn"
+                            id="expand-all"
+                            data-i18n="expandAll"
+                        >
+                            Abrir todo
+                        </button>
+                        <button
+                            class="text-btn"
+                            id="collapse-all"
+                            data-i18n="collapseAll"
+                        >
+                            Cerrar todo
+                        </button>
+                    </div>
+                    <span data-i18n="type">Tipo</span>
+                    <span data-i18n="head">Dirección</span>
+                </div>
+                <ul id="dir-tree"></ul>
+            </div>
 
-        <footer class="glass-panel">
+            <div id="chart-view" hidden style="height: 100%">
+                <div id="chart">
+                    <div id="stage">
+                        <svg id="links" aria-hidden="true"></svg>
+                        <div id="cards" role="tree"></div>
+                    </div>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoom-out">−</button>
+                    <button id="zoom-in">+</button>
+                    <button id="zoom-fit" data-i18n="fit">Ver todo</button>
+                </div>
+            </div>
+
+            <div id="loading" class="message" data-i18n="loading">
+                Cargando organigrama...
+            </div>
+            <div id="error-msg" class="message" role="alert" hidden>
+                <h2 data-i18n="errorTitle">Error de conexión</h2>
+                <p data-i18n="errorText">No se pudo cargar los datos.</p>
+                <p data-i18n="errorHint">
+                    Asegúrese de ejecutar este archivo usando un servidor local.
+                </p>
+            </div>
+        </main>
+
+        <aside id="details" aria-labelledby="details-name" hidden></aside>
+
+        <footer>
+            <ul class="legend" id="legend"></ul>
             <p>
-                <span id="update-label">Última actualización:</span>
-                <span id="last-updated">Cargando...</span>
+                <span data-i18n="updateLabel">Última actualización:</span>
+                <span id="last-updated">...</span>
             </p>
         </footer>
 
-        <div id="loading">Cargando visualización...</div>
-
-        <div id="error-msg">
-            <h3 id="error-title">Error de conexión</h3>
-            <p id="error-text">No se pudo cargar los datos.</p>
-            <p style="font-size: 12px; color: #666" id="error-hint">
-                Asegúrese de ejecutar este archivo usando un servidor local.
-            </p>
-        </div>
-
-        <div id="chart"></div>
+        <div id="live" class="sr-only" aria-live="polite"></div>
 
         <script>
             // --- I18N CONFIG ---
@@ -384,8 +1043,31 @@
                     title: "Recinto de Ciencias Médicas",
                     subtitle:
                         "Estructura Organizacional Académica y Administrativa",
+                    searchPlaceholder: "Buscar unidad o persona",
+                    noResults: "No hay unidades ni personas que coincidan.",
+                    moreResults: (n) =>
+                        `${n} resultados más. Escriba más letras para acortar la lista.`,
+                    viewLabel: "Vista",
+                    langLabel: "Idioma",
+                    directory: "Directorio",
+                    chart: "Organigrama",
+                    unit: "Unidad",
+                    type: "Tipo",
+                    head: "Dirección",
+                    expandAll: "Abrir todo",
+                    collapseAll: "Cerrar todo",
+                    toggle: (name) => `Subunidades de ${name}`,
+                    zoomIn: "Acercar",
+                    zoomOut: "Alejar",
+                    fit: "Ver todo",
+                    close: "Cerrar",
+                    noHead: "No figura en los datos",
+                    note: "Nota",
+                    reportsTo: "Ubicación",
+                    contains: (n) =>
+                        n === 1 ? "Contiene 1 unidad" : `Contiene ${n} unidades`,
                     updateLabel: "Última actualización:",
-                    loading: "Cargando visualización...",
+                    loading: "Cargando organigrama...",
                     notAvailable: "No disponible",
                     errorTitle: "Error de conexión",
                     errorText: "No se pudo cargar los datos.",
@@ -393,55 +1075,287 @@
                         "Asegúrese de ejecutar este archivo usando un servidor local.",
                     dataFile: "organigrama.json",
                     dateLocale: "es-ES",
+                    categories: {
+                        leadership: "Decanatos y gobierno",
+                        academic: "Escuelas, departamentos y divisiones",
+                        program: "Centros, programas y proyectos",
+                        office: "Oficinas y unidades",
+                    },
+                    types: {
+                        executive_leadership: "Dirección ejecutiva",
+                        governing_body: "Cuerpo de gobierno",
+                        deanship: "Decanato",
+                        associate_deanship: "Decanato asociado o auxiliar",
+                        school_faculty: "Escuela o facultad",
+                        department_group: "Grupo de departamentos",
+                        department: "Departamento",
+                        division: "División",
+                        center: "Centro",
+                        clinic: "Clínica",
+                        laboratory: "Laboratorio",
+                        program: "Programa",
+                        project: "Proyecto",
+                        office: "Oficina",
+                        unit: "Unidad",
+                    },
                 },
                 en: {
                     title: "Medical Sciences Campus",
                     subtitle:
                         "Academic and Administrative Organizational Structure",
+                    searchPlaceholder: "Search for a unit or person",
+                    noResults: "No units or people match.",
+                    moreResults: (n) =>
+                        `${n} more results. Keep typing to narrow the list.`,
+                    viewLabel: "View",
+                    langLabel: "Language",
+                    directory: "Directory",
+                    chart: "Chart",
+                    unit: "Unit",
+                    type: "Type",
+                    head: "Head",
+                    expandAll: "Expand all",
+                    collapseAll: "Collapse all",
+                    toggle: (name) => `Units in ${name}`,
+                    zoomIn: "Zoom in",
+                    zoomOut: "Zoom out",
+                    fit: "Show all",
+                    close: "Close",
+                    noHead: "Not listed in the data",
+                    note: "Note",
+                    reportsTo: "Located under",
+                    contains: (n) =>
+                        n === 1 ? "Contains 1 unit" : `Contains ${n} units`,
                     updateLabel: "Last updated:",
-                    loading: "Loading visualization...",
+                    loading: "Loading organizational chart...",
                     notAvailable: "Not available",
-                    errorTitle: "Connection Error",
+                    errorTitle: "Connection error",
                     errorText: "Could not load data.",
                     errorHint:
                         "Make sure to run this file using a local server.",
                     dataFile: "organizational-diagram.json",
                     dateLocale: "en-US",
+                    categories: {
+                        leadership: "Deanships and governance",
+                        academic: "Schools, departments and divisions",
+                        program: "Centers, programs and projects",
+                        office: "Offices and units",
+                    },
+                    types: {
+                        executive_leadership: "Executive leadership",
+                        governing_body: "Governing body",
+                        deanship: "Deanship",
+                        associate_deanship: "Associate or assistant deanship",
+                        school_faculty: "School or faculty",
+                        department_group: "Department group",
+                        department: "Department",
+                        division: "Division",
+                        center: "Center",
+                        clinic: "Clinic",
+                        laboratory: "Laboratory",
+                        program: "Program",
+                        project: "Project",
+                        office: "Office",
+                        unit: "Unit",
+                    },
                 },
             };
 
-            let currentLang = localStorage.getItem("orgchart-lang") || "es";
+            // Color group for each "type" in the data; anything else is "office"
+            const CATEGORY = {
+                executive_leadership: "leadership",
+                governing_body: "leadership",
+                deanship: "leadership",
+                associate_deanship: "leadership",
+                school_faculty: "academic",
+                department_group: "academic",
+                department: "academic",
+                division: "academic",
+                center: "program",
+                clinic: "program",
+                laboratory: "program",
+                program: "program",
+                project: "program",
+            };
 
-            // --- LANGUAGE FUNCTIONS ---
-            function updateUIText(lang) {
-                const t = i18n[lang];
-                document.documentElement.lang = lang;
-                document.getElementById("header-title").textContent = t.title;
-                document.getElementById("header-subtitle").textContent =
-                    t.subtitle;
-                document.getElementById("update-label").textContent =
-                    t.updateLabel;
-                document.getElementById("loading").textContent = t.loading;
-                document.getElementById("error-title").textContent =
-                    t.errorTitle;
-                document.getElementById("error-text").textContent = t.errorText;
-                document.getElementById("error-hint").textContent = t.errorHint;
+            // --- HELPERS ---
+            const $ = (id) => document.getElementById(id);
 
-                document.querySelectorAll(".lang-btn").forEach((btn) => {
-                    btn.classList.toggle("active", btn.dataset.lang === lang);
+            function el(tag, props = {}, ...children) {
+                const node = document.createElement(tag);
+                for (const [key, value] of Object.entries(props)) {
+                    if (key === "class") node.className = value;
+                    else if (key.startsWith("on"))
+                        node.addEventListener(key.slice(2), value);
+                    else node.setAttribute(key, value);
+                }
+                node.append(...children);
+                return node;
+            }
+
+            // Storage throws in some private windows; the page works without it
+            const store = {
+                get(key) {
+                    try {
+                        return localStorage.getItem(key);
+                    } catch {
+                        return null;
+                    }
+                },
+                set(key, value) {
+                    try {
+                        localStorage.setItem(key, value);
+                    } catch {}
+                },
+            };
+
+            // Lowercase, without accents, so "pagan" finds "Págan"
+            const normalize = (text) =>
+                text
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase();
+
+            // --- STATE ---
+            // Units are identified by their position in the data ("0.3.1"),
+            // which is the same in both language files.
+            const ROOT = "0";
+            const hasChart = typeof d3 !== "undefined";
+            const isPhone = matchMedia("(max-width: 760px)").matches;
+
+            const state = {
+                lang: store.get("orgchart-lang") === "en" ? "en" : "es",
+                view: store.get("orgchart-view"),
+                selected: null,
+                chartOpen: ROOT, // deepest open unit; its ancestors are open too
+                dirOpen: new Set([ROOT]),
+            };
+            if (!hasChart) state.view = "directory";
+            else if (!["directory", "chart"].includes(state.view))
+                state.view = isPhone ? "directory" : "chart";
+
+            const data = {}; // lang -> Map(id -> unit)
+            const t = () => i18n[state.lang];
+            const units = () => data[state.lang];
+            const unit = (id) => units().get(id);
+            const typeName = (u) =>
+                t().types[u.type] || (u.type || "").replace(/_/g, " ");
+            const category = (u) => CATEGORY[u.type] || "office";
+
+            // The unit and everything above it, from the top down
+            function pathTo(id) {
+                const path = [];
+                for (let u = unit(id); u; u = u.parent) path.unshift(u);
+                return path;
+            }
+
+            const pathIds = (id) =>
+                new Set(id === null ? [] : pathTo(id).map((u) => u.id));
+
+            // --- DATA ---
+            function indexUnits(json) {
+                const map = new Map();
+                (function visit(raw, parent, id, depth) {
+                    const u = {
+                        id,
+                        parent,
+                        depth,
+                        name: raw.name,
+                        type: raw.type,
+                        head: raw.head || "",
+                        headTitle: raw.head_title || "",
+                        note: raw.note || "",
+                    };
+                    map.set(id, u);
+                    u.children = (raw.sub_elements || []).map((child, k) =>
+                        visit(child, u, `${id}.${k}`, depth + 1),
+                    );
+                    // Department groups are headings, not units
+                    u.count = u.children.reduce(
+                        (sum, c) =>
+                            sum +
+                            c.count +
+                            (c.type === "department_group" ? 0 : 1),
+                        0,
+                    );
+                    u.text = normalize(
+                        `${u.name} ${u.head} ${u.headTitle}`,
+                    );
+                    return u;
+                })(json.organization.structure.rectoria, null, ROOT, 0);
+                return map;
+            }
+
+            async function loadLanguage(lang) {
+                if (data[lang]) return;
+                const response = await fetch(i18n[lang].dataFile);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                data[lang] = indexUnits(await response.json());
+            }
+
+            // --- LANGUAGE ---
+            function updateUIText() {
+                const text = t();
+                document.documentElement.lang = state.lang;
+                document.querySelectorAll("[data-i18n]").forEach((node) => {
+                    node.textContent = text[node.dataset.i18n];
                 });
+                $("search").placeholder = text.searchPlaceholder;
+                $("search").setAttribute("aria-label", text.searchPlaceholder);
+                $("results").setAttribute("aria-label", text.searchPlaceholder);
+                $("view-switch").setAttribute("aria-label", text.viewLabel);
+                $("lang-switch").setAttribute("aria-label", text.langLabel);
+                $("cards").setAttribute("aria-label", text.chart);
+                $("zoom-in").setAttribute("aria-label", text.zoomIn);
+                $("zoom-out").setAttribute("aria-label", text.zoomOut);
+                document.querySelectorAll("[data-lang]").forEach((btn) => {
+                    btn.setAttribute(
+                        "aria-pressed",
+                        btn.dataset.lang === state.lang,
+                    );
+                });
+                $("legend").replaceChildren(
+                    ...Object.entries(text.categories).map(([key, label]) =>
+                        el(
+                            "li",
+                            { "data-cat": key },
+                            el("span", { class: "dot" }),
+                            label,
+                        ),
+                    ),
+                );
             }
 
-            function setLanguage(lang) {
-                currentLang = lang;
-                localStorage.setItem("orgchart-lang", lang);
-                updateUIText(lang);
-                loadData();
-                fetchGitHubDate();
+            async function setLanguage(lang) {
+                state.lang = lang;
+                store.set("orgchart-lang", lang);
+                updateUIText();
+                showUpdateDate();
+                closeResults();
+                $("error-msg").hidden = true;
+                $("loading").hidden = Boolean(data[lang]);
+                try {
+                    await loadLanguage(lang);
+                } catch (error) {
+                    console.error(error);
+                    if (state.lang !== lang) return;
+                    $("loading").hidden = true;
+                    $("details").hidden = true;
+                    $("error-msg").hidden = false;
+                    return;
+                }
+                if (state.lang !== lang) return; // switched again meanwhile
+                $("loading").hidden = true;
+                if (state.selected && !unit(state.selected))
+                    state.selected = null;
+                if (state.chartOpen && !unit(state.chartOpen))
+                    state.chartOpen = ROOT;
+                buildDirectory();
+                renderDetails();
+                applyView();
             }
 
-            // Language toggle event
-            document.querySelectorAll(".lang-btn").forEach((btn) => {
+            document.querySelectorAll("[data-lang]").forEach((btn) => {
                 btn.addEventListener("click", () =>
                     setLanguage(btn.dataset.lang),
                 );
@@ -452,275 +1366,761 @@
             const repoName = "Organigrama-RCM";
             const branchName = "main";
             const apiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/branches/${branchName}`;
+            const updateDate = fetch(apiUrl)
+                .then((response) => {
+                    if (!response.ok) throw new Error("GitHub API Error");
+                    return response.json();
+                })
+                .then((json) => new Date(json.commit.commit.author.date))
+                .catch(() => null);
 
-            function fetchGitHubDate() {
-                fetch(apiUrl)
-                    .then((response) => {
-                        if (!response.ok) throw new Error("GitHub API Error");
-                        return response.json();
-                    })
-                    .then((data) => {
-                        const dateObj = new Date(
-                            data.commit.commit.author.date,
-                        );
-                        const options = {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                        };
-                        const formattedDate = dateObj.toLocaleDateString(
-                            i18n[currentLang].dateLocale,
-                            options,
-                        );
-                        document.getElementById("last-updated").textContent =
-                            formattedDate;
-                    })
-                    .catch(() => {
-                        document.getElementById("last-updated").textContent =
-                            i18n[currentLang].notAvailable;
-                    });
+            async function showUpdateDate() {
+                const date = await updateDate;
+                $("last-updated").textContent = date
+                    ? date.toLocaleDateString(t().dateLocale, {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                      })
+                    : t().notAvailable;
             }
 
-            // --- CHART CONFIG ---
-            const width = window.innerWidth;
-            const height = window.innerHeight;
-            const duration = 600;
-            const nodeWidth = 240;
-            const nodeHeight = 85;
-
-            const svg = d3
-                .select("#chart")
-                .append("svg")
-                .attr("width", width)
-                .attr("height", height)
-                .call(
-                    d3
-                        .zoom()
-                        .scaleExtent([0.1, 2])
-                        .on("zoom", (event) => {
-                            g.attr("transform", event.transform);
-                        }),
-                )
-                .append("g")
-                .attr("transform", "translate(150, " + height / 2 + ")");
-
-            const g = svg.append("g");
-            const treeMap = d3
-                .tree()
-                .nodeSize([nodeHeight + 30, nodeWidth + 80]);
-
-            let i = 0;
-            let root;
-
-            // --- LOAD DATA ---
-            function loadData() {
-                // Clear existing chart
-                g.selectAll("*").remove();
-                i = 0;
-
-                document.getElementById("loading").style.display = "block";
-                document.getElementById("error-msg").style.display = "none";
-
-                d3.json(i18n[currentLang].dataFile)
-                    .then((data) => {
-                        document.getElementById("loading").style.display =
-                            "none";
-
-                        const rawRoot = data.organization.structure.rectoria;
-                        const processedData = formatData(rawRoot);
-
-                        root = d3.hierarchy(processedData, (d) => d.children);
-                        root.x0 = height / 2;
-                        root.y0 = 0;
-
-                        root.descendants().forEach((d) => {
-                            if (d.data.initial_collapsed && d.children) {
-                                d._children = d.children;
-                                d.children = null;
-                            }
-                        });
-
-                        update(root);
-                    })
-                    .catch((error) => {
-                        console.error(error);
-                        document.getElementById("loading").style.display =
-                            "none";
-                        document.getElementById("error-msg").style.display =
-                            "block";
-                    });
-            }
-
-            function formatData(node) {
-                let newNode = { ...node };
-                if (newNode.sub_elements) {
-                    newNode.children = newNode.sub_elements.map(formatData);
-                    delete newNode.sub_elements;
-                }
-                return newNode;
-            }
-
-            function update(source) {
-                const treeData = treeMap(root);
-                const nodes = treeData.descendants();
-                const links = treeData.links();
-
-                nodes.forEach((d) => {
-                    d.y = d.depth * 320;
+            // --- VIEWS ---
+            function applyView() {
+                document.querySelectorAll("[data-view]").forEach((btn) => {
+                    btn.setAttribute(
+                        "aria-pressed",
+                        btn.dataset.view === state.view,
+                    );
                 });
+                if (!units()) return;
+                $("directory").hidden = state.view !== "directory";
+                $("chart-view").hidden = state.view !== "chart";
+                if (state.view === "chart") renderChart({ animate: false });
+                else refreshDirectory({ scroll: true });
+            }
 
-                const node = g
-                    .selectAll("g.node")
-                    .data(nodes, (d) => d.id || (d.id = ++i));
+            document.querySelectorAll("[data-view]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    state.view = btn.dataset.view;
+                    store.set("orgchart-view", state.view);
+                    applyView();
+                });
+            });
+            $("view-switch").hidden = !hasChart;
 
-                const nodeEnter = node
-                    .enter()
-                    .append("g")
-                    .attr("class", "node")
-                    .attr(
-                        "transform",
-                        (d) => "translate(" + source.y0 + "," + source.x0 + ")",
-                    )
-                    .on("click", click);
+            // --- SELECTION ---
+            // Selecting always opens the way to the unit in both views, so
+            // switching view or language keeps the reader's place.
+            function select(id, { focus = false } = {}) {
+                const u = unit(id);
+                state.selected = id;
+                state.chartOpen =
+                    u.children.length || !u.parent ? id : u.parent.id;
+                pathTo(id).forEach((p) => {
+                    if (p.id !== id) state.dirOpen.add(p.id);
+                });
+                renderDetails();
+                refresh();
+                $("live").textContent = [u.name, typeName(u), u.head]
+                    .filter(Boolean)
+                    .join(", ");
+                if (focus) focusUnit(id);
+            }
 
-                nodeEnter
-                    .append("rect")
-                    .attr("width", nodeWidth)
-                    .attr("height", nodeHeight)
-                    .attr("x", 0)
-                    .attr("y", -nodeHeight / 2)
-                    .attr("rx", 6)
-                    .attr("ry", 6);
+            function refresh() {
+                if (state.view === "chart") renderChart();
+                else refreshDirectory({ scroll: true });
+            }
 
-                nodeEnter
-                    .append("foreignObject")
-                    .attr("width", nodeWidth)
-                    .attr("height", nodeHeight)
-                    .attr("x", 0)
-                    .attr("y", -nodeHeight / 2)
-                    .append("xhtml:div")
-                    .attr("class", "node-content-wrapper")
-                    .html((d) => {
-                        const role = d.data.name;
-                        const person = d.data.head || "";
-                        let html = `<div class="node-role">${role}</div>`;
-                        if (person) {
-                            html += `<div class="node-person">${person}</div>`;
-                        }
-                        return html;
+            function focusUnit(id) {
+                const target =
+                    state.view === "chart"
+                        ? cardEl(id)
+                        : rows.get(id).querySelector(".dir-name");
+                if (target) target.focus({ preventScroll: true });
+            }
+
+            function closeDetails() {
+                const id = state.selected;
+                state.selected = null;
+                renderDetails();
+                if (state.view === "chart") renderChart({ recenter: false });
+                else refreshDirectory();
+                if (id) focusUnit(id);
+            }
+
+            // --- DETAILS PANEL ---
+            function renderDetails() {
+                const panel = $("details");
+                const u = state.selected && unit(state.selected);
+                panel.hidden = !u;
+                if (!u) return;
+                const text = t();
+
+                const unitButton = (target) =>
+                    el(
+                        "li",
+                        {},
+                        el(
+                            "button",
+                            {
+                                onclick: () =>
+                                    select(target.id, { focus: true }),
+                            },
+                            target.name,
+                        ),
+                    );
+
+                const parts = [
+                    el(
+                        "div",
+                        { class: "details-top" },
+                        el(
+                            "span",
+                            { class: "details-type", "data-cat": category(u) },
+                            el("span", { class: "dot" }),
+                            typeName(u),
+                        ),
+                        el(
+                            "button",
+                            { class: "text-btn", onclick: closeDetails },
+                            text.close,
+                        ),
+                    ),
+                    el("h2", { id: "details-name" }, u.name),
+                    el("h3", {}, text.head),
+                    el(
+                        "p",
+                        u.head ? {} : { class: "muted" },
+                        u.head || text.noHead,
+                    ),
+                ];
+                if (u.headTitle)
+                    parts.push(el("p", { class: "muted" }, u.headTitle));
+                if (u.note)
+                    parts.push(el("h3", {}, text.note), el("p", {}, u.note));
+                if (u.parent)
+                    parts.push(
+                        el("h3", {}, text.reportsTo),
+                        el("ol", {}, ...pathTo(u.parent.id).map(unitButton)),
+                    );
+                if (u.children.length)
+                    parts.push(
+                        el("h3", {}, text.contains(u.count)),
+                        el("ul", {}, ...u.children.map(unitButton)),
+                    );
+                panel.replaceChildren(...parts);
+                panel.scrollTop = 0;
+            }
+
+            // --- DIRECTORY ---
+            const rows = new Map(); // id -> <li>
+            const CHEVRON =
+                '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+            function buildDirectory() {
+                rows.clear();
+                $("dir-tree").replaceChildren(buildRow(unit(ROOT)));
+            }
+
+            function buildRow(u) {
+                const hasChildren = u.children.length > 0;
+                const twisty = hasChildren
+                    ? el("button", {
+                          class: "twisty",
+                          "aria-label": t().toggle(u.name),
+                          onclick: (event) => {
+                              event.stopPropagation();
+                              toggleRow(u.id);
+                          },
+                      })
+                    : el("span", { class: "twisty" });
+                if (hasChildren) twisty.innerHTML = CHEVRON;
+
+                const nameCell = el(
+                    "div",
+                    { class: "dir-unit" },
+                    twisty,
+                    el("button", { class: "dir-name" }, u.name),
+                );
+                if (hasChildren)
+                    nameCell.append(
+                        el(
+                            "span",
+                            { class: "dir-count", title: t().contains(u.count) },
+                            String(u.count),
+                        ),
+                    );
+
+                const person = el("div", { class: "dir-person" });
+                if (u.head) person.append(u.head);
+                if (u.headTitle)
+                    person.append(el("span", {}, ` · ${u.headTitle}`));
+
+                // Clicks on the name button bubble up to the row
+                const row = el(
+                    "div",
+                    {
+                        class: "dir-row",
+                        style: `--depth: ${u.depth}`,
+                        onclick: () => {
+                            const again = state.selected === u.id;
+                            if (again) toggleRow(u.id);
+                            else {
+                                if (hasChildren) state.dirOpen.add(u.id);
+                                select(u.id);
+                            }
+                        },
+                    },
+                    nameCell,
+                    el(
+                        "div",
+                        { class: "dir-type", "data-cat": category(u) },
+                        el("span", { class: "dot" }),
+                        typeName(u),
+                    ),
+                    person,
+                );
+
+                const item = el(
+                    "li",
+                    hasChildren ? { class: "has-children" } : {},
+                    row,
+                );
+                if (hasChildren)
+                    item.append(el("ul", {}, ...u.children.map(buildRow)));
+                rows.set(u.id, item);
+                return item;
+            }
+
+            function refreshDirectory({ scroll = false } = {}) {
+                const onPath = pathIds(state.selected);
+                rows.forEach((item, id) => {
+                    const row = item.firstElementChild;
+                    row.classList.toggle("on-path", onPath.has(id));
+                    row.classList.toggle("selected", id === state.selected);
+                    row.querySelector(".dir-name").toggleAttribute(
+                        "aria-current",
+                        id === state.selected,
+                    );
+                    const list = item.children[1];
+                    if (!list) return;
+                    const open = state.dirOpen.has(id);
+                    list.hidden = !open;
+                    row.querySelector(".twisty").setAttribute(
+                        "aria-expanded",
+                        open,
+                    );
+                });
+                if (scroll && state.selected)
+                    rows.get(state.selected).firstElementChild.scrollIntoView({
+                        block: "nearest",
+                    });
+            }
+
+            function toggleRow(id) {
+                if (!unit(id).children.length) return;
+                if (!state.dirOpen.delete(id)) state.dirOpen.add(id);
+                refreshDirectory();
+            }
+
+            $("expand-all").addEventListener("click", () => {
+                units().forEach((u) => state.dirOpen.add(u.id));
+                refreshDirectory();
+            });
+            $("collapse-all").addEventListener("click", () => {
+                state.dirOpen = new Set([ROOT]);
+                refreshDirectory();
+                $("directory").scrollTop = 0;
+            });
+
+            // --- CHART ---
+            const CARD = { width: 288, height: 68, rowGap: 10, colGap: 68 };
+            const COLUMN = CARD.width + CARD.colGap;
+            const MIN_READABLE = 0.7; // smallest automatic zoom
+            const reducedMotion = matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            );
+            let positions = new Map(); // id -> {x, y} of the card's top left
+            let userMoved = false; // panned or zoomed by hand since last layout
+            let zoom, chart;
+
+            const cardEl = (id) =>
+                $("cards").querySelector(`[data-id="${id}"]`);
+
+            if (hasChart) {
+                chart = d3.select("#chart");
+                zoom = d3
+                    .zoom()
+                    .scaleExtent([0.15, 2])
+                    .on("zoom", (event) => {
+                        if (event.sourceEvent) userMoved = true;
+                        const { x, y, k } = event.transform;
+                        $("stage").style.transform =
+                            `translate(${x}px, ${y}px) scale(${k})`;
+                    });
+                chart.call(zoom).on("dblclick.zoom", null);
+                $("zoom-in").addEventListener("click", () => zoomBy(1.3));
+                $("zoom-out").addEventListener("click", () => zoomBy(1 / 1.3));
+                $("zoom-fit").addEventListener("click", () =>
+                    recenter({ all: true }),
+                );
+                // Window resized, or the details panel opened or closed
+                new ResizeObserver(() => {
+                    if (!userMoved && positions.size)
+                        recenter({ animate: false });
+                }).observe($("chart"));
+            }
+
+            const duration = (animate) =>
+                animate && !reducedMotion.matches ? 350 : 0;
+
+            function zoomBy(factor) {
+                userMoved = true;
+                chart
+                    .transition()
+                    .duration(duration(true))
+                    .call(zoom.scaleBy, factor);
+            }
+
+            function toggleCard(id) {
+                const u = unit(id);
+                if (!u.children.length) return;
+                state.chartOpen = pathIds(state.chartOpen).has(id)
+                    ? u.parent && u.parent.id
+                    : id;
+                renderChart();
+            }
+
+            function activateCard(id) {
+                if (state.selected === id) toggleCard(id);
+                else select(id);
+            }
+
+            function renderChart({ animate = true, recenter: move = true } = {}) {
+                const open = pathIds(state.chartOpen);
+                const onPath = pathIds(state.selected);
+                const ms = duration(animate);
+
+                const root = d3.hierarchy(unit(ROOT), (u) =>
+                    open.has(u.id) ? u.children : null,
+                );
+                d3
+                    .tree()
+                    .nodeSize([CARD.height + CARD.rowGap, COLUMN])
+                    .separation(() => 1)(root);
+                const nodes = root.descendants();
+
+                const before = positions;
+                positions = new Map(
+                    nodes.map((d) => [
+                        d.data.id,
+                        { x: d.depth * COLUMN, y: d.x - CARD.height / 2 },
+                    ]),
+                );
+                // New cards grow out of their parent; closed ones go back in
+                const nearest = (u, map) => {
+                    for (let p = u; p; p = p.parent)
+                        if (map.has(p.id)) return map.get(p.id);
+                    return positions.get(ROOT);
+                };
+                const css = (p) => `translate(${p.x}px, ${p.y}px)`;
+
+                // One card is in the tab order; arrow keys move between cards
+                const tabStop = positions.has(state.selected)
+                    ? state.selected
+                    : ROOT;
+
+                const cards = d3
+                    .select("#cards")
+                    .selectAll(".card")
+                    .data(nodes, function (d) {
+                        return d ? d.data.id : this.dataset.id;
                     });
 
-                nodeEnter
-                    .append("circle")
-                    .attr("class", "node-circle")
-                    .attr("r", 7)
-                    .attr("cx", nodeWidth)
-                    .attr("cy", 0)
-                    .style("opacity", (d) =>
-                        d._children || d.children ? 1 : 0,
-                    );
-
-                const nodeUpdate = node.merge(nodeEnter);
-
-                nodeUpdate
+                cards
+                    .exit()
+                    .attr("aria-hidden", "true")
+                    .style("pointer-events", "none")
                     .transition()
-                    .duration(duration)
-                    .attr(
-                        "transform",
-                        (d) => "translate(" + d.y + "," + d.x + ")",
-                    );
+                    .duration(ms)
+                    .style("transform", (d) =>
+                        css(nearest(unit(d.data.id) || d.data, positions)),
+                    )
+                    .style("opacity", 0)
+                    .remove();
 
-                nodeUpdate
-                    .select("rect")
-                    .style("fill", "#FFF")
-                    .style("stroke", (d) => (d._children ? "#999" : "#E0E0E0"));
+                const enter = cards
+                    .enter()
+                    .append("div")
+                    .attr("class", "card")
+                    .attr("role", "treeitem")
+                    .attr("data-id", (d) => d.data.id)
+                    .style("transform", (d) => css(nearest(d.data, before)))
+                    .style("opacity", 0)
+                    .on("click", function (event, d) {
+                        this.focus({ preventScroll: true });
+                        activateCard(d.data.id);
+                    });
+                const label = enter.append("div").attr("class", "card-text");
+                label.append("div").attr("class", "card-name");
+                label.append("div").attr("class", "card-person");
+                enter
+                    .filter((d) => d.data.children.length)
+                    .append("span")
+                    .attr("class", "card-toggle")
+                    .on("click", (event, d) => {
+                        event.stopPropagation();
+                        toggleCard(d.data.id);
+                    });
 
-                nodeUpdate
-                    .select("circle.node-circle")
-                    .style("fill", (d) => (d._children ? "#FF6400" : "#FFF"))
-                    .style("stroke", (d) => (d._children ? "#FF6400" : "#999"))
-                    .style("opacity", (d) =>
-                        d._children || d.children ? 1 : 0,
-                    );
+                const all = enter.merge(cards);
+                all.attr("aria-hidden", null)
+                    .style("pointer-events", null)
+                    .attr("data-cat", (d) => category(d.data))
+                    .attr("aria-level", (d) => d.depth + 1)
+                    .attr("aria-selected", (d) => d.data.id === state.selected)
+                    .attr("aria-expanded", (d) =>
+                        d.data.children.length ? open.has(d.data.id) : null,
+                    )
+                    .attr("aria-label", ({ data: u }) =>
+                        [
+                            u.name,
+                            typeName(u),
+                            u.head,
+                            u.count && t().contains(u.count),
+                        ]
+                            .filter(Boolean)
+                            .join(", "),
+                    )
+                    .attr("tabindex", (d) => (d.data.id === tabStop ? 0 : -1))
+                    .classed("on-path", (d) => onPath.has(d.data.id))
+                    .classed("selected", (d) => d.data.id === state.selected);
+                all.select(".card-name").text((d) => d.data.name);
+                all.select(".card-person").text((d) => d.data.head);
+                all.select(".card-toggle")
+                    .text((d) => d.data.count)
+                    .attr("title", (d) => t().contains(d.data.count));
+                all.transition()
+                    .duration(ms)
+                    .style("transform", (d) => css(positions.get(d.data.id)))
+                    .style("opacity", 1);
 
-                const nodeExit = node
+                // Links
+                const curve = (from, to) => {
+                    const x1 = from.x + CARD.width;
+                    const y1 = from.y + CARD.height / 2;
+                    const x2 = to.x;
+                    const y2 = to.y + CARD.height / 2;
+                    const mid = (x1 + x2) / 2;
+                    return `M${x1},${y1}C${mid},${y1} ${mid},${y2} ${x2},${y2}`;
+                };
+                const collapsed = (p) => curve(p, { ...p, x: p.x + CARD.width });
+                const links = d3
+                    .select("#links")
+                    .selectAll("path")
+                    .data(root.links(), (d) => d.target.data.id);
+                links
                     .exit()
                     .transition()
-                    .duration(duration)
-                    .attr(
-                        "transform",
-                        (d) => "translate(" + source.y + "," + source.x + ")",
+                    .duration(ms)
+                    .attr("d", (d) =>
+                        collapsed(nearest(d.target.data, positions)),
                     )
+                    .style("opacity", 0)
                     .remove();
-
-                nodeExit.select("rect").attr("fill-opacity", 0);
-                nodeExit.select("foreignObject").style("opacity", 0);
-                nodeExit.select("circle").attr("opacity", 0);
-
-                const link = g
-                    .selectAll("path.link")
-                    .data(links, (d) => d.target.id);
-
-                const linkEnter = link
+                links
                     .enter()
-                    .insert("path", "g")
-                    .attr("class", "link")
-                    .attr("d", (d) => {
-                        const o = { x: source.x0, y: source.y0 };
-                        return diagonal(o, o);
-                    });
-
-                const linkUpdate = link.merge(linkEnter);
-
-                linkUpdate
+                    .append("path")
+                    .attr("d", (d) => collapsed(nearest(d.target.data, before)))
+                    .merge(links)
+                    .classed("on-path", (d) => onPath.has(d.target.data.id))
                     .transition()
-                    .duration(duration)
-                    .attr("d", (d) => diagonal(d.source, d.target));
+                    .duration(ms)
+                    .style("opacity", 1)
+                    .attr("d", (d) =>
+                        curve(
+                            positions.get(d.source.data.id),
+                            positions.get(d.target.data.id),
+                        ),
+                    );
+                // Draw the highlighted path over the gray links
+                d3.select("#links").selectAll("path.on-path").raise();
 
-                link.exit()
-                    .transition()
-                    .duration(duration)
-                    .attr("d", (d) => {
-                        const o = { x: source.x, y: source.y };
-                        return diagonal(o, o);
-                    })
-                    .remove();
+                if (move) recenter({ animate });
+            }
 
-                nodes.forEach((d) => {
-                    d.x0 = d.x;
-                    d.y0 = d.y;
-                });
+            // Show every open card if they stay readable; otherwise zoom to
+            // the branch that was just opened.
+            function recenter({ all = false, animate = true } = {}) {
+                const { width, height } = $("chart").getBoundingClientRect();
+                if (!width || !height) return;
+                const margin = 24;
+                const boxOf = (ids) => {
+                    const points = ids.map((id) => positions.get(id));
+                    const x = Math.min(...points.map((p) => p.x));
+                    const y = Math.min(...points.map((p) => p.y));
+                    return {
+                        x,
+                        y,
+                        w: Math.max(...points.map((p) => p.x)) + CARD.width - x,
+                        h: Math.max(...points.map((p) => p.y)) + CARD.height - y,
+                    };
+                };
+                const fit = (b) =>
+                    Math.min(
+                        (width - 2 * margin) / b.w,
+                        (height - 2 * margin) / b.h,
+                        1,
+                    );
 
-                function diagonal(s, d) {
-                    const sourceX = s.y + nodeWidth;
-                    const sourceY = s.x;
-                    const targetX = d.y;
-                    const targetY = d.x;
-
-                    return `M ${sourceX} ${sourceY}
-                        C ${(sourceX + targetX) / 2} ${sourceY},
-                          ${(sourceX + targetX) / 2} ${targetY},
-                          ${targetX} ${targetY}`;
+                const openId = state.chartOpen || ROOT;
+                let box = boxOf([...positions.keys()]);
+                let k = fit(box);
+                if (!all && k < MIN_READABLE) {
+                    box = boxOf(
+                        [
+                            openId,
+                            ...unit(openId).children.map((c) => c.id),
+                        ].filter((id) => positions.has(id)),
+                    );
+                    k = Math.max(MIN_READABLE, fit(box));
                 }
 
-                function click(event, d) {
-                    if (d.children || d._children) {
-                        if (d.children) {
-                            d._children = d.children;
-                            d.children = null;
-                        } else {
-                            d.children = d._children;
-                            d._children = null;
-                        }
-                        update(d);
-                    }
+                // Too wide: keep the newest column. Too tall: center on the
+                // selected card, or on the open one.
+                const x =
+                    box.w * k <= width - 2 * margin
+                        ? (width - box.w * k) / 2 - box.x * k
+                        : width - margin - (box.x + box.w) * k;
+                const anchor =
+                    positions.get(state.selected) || positions.get(openId);
+                const y =
+                    box.h * k <= height - 2 * margin
+                        ? (height - box.h * k) / 2 - box.y * k
+                        : height / 2 - (anchor.y + CARD.height / 2) * k;
+
+                userMoved = false;
+                chart
+                    .transition()
+                    .duration(duration(animate))
+                    .call(
+                        zoom.transform,
+                        d3.zoomIdentity.translate(x, y).scale(k),
+                    );
+            }
+
+            // Arrow keys, following the usual tree view pattern
+            $("cards").addEventListener("keydown", (event) => {
+                const card = event.target.closest(".card");
+                if (!card) return;
+                const u = unit(card.dataset.id);
+                const isOpen = pathIds(state.chartOpen).has(u.id);
+                const siblings = u.parent ? u.parent.children : [u];
+                const index = siblings.indexOf(u);
+                let next;
+                if (event.key === "Enter" || event.key === " ")
+                    activateCard(u.id);
+                else if (event.key === "ArrowDown") next = siblings[index + 1];
+                else if (event.key === "ArrowUp") next = siblings[index - 1];
+                else if (event.key === "ArrowRight") {
+                    if (u.children.length && !isOpen) toggleCard(u.id);
+                    else next = u.children[0];
+                } else if (event.key === "ArrowLeft") {
+                    if (u.children.length && isOpen) toggleCard(u.id);
+                    else next = u.parent;
+                } else return;
+                event.preventDefault();
+                if (next) moveFocus(next.id);
+            });
+
+            function moveFocus(id) {
+                const card = cardEl(id);
+                $("cards")
+                    .querySelectorAll('[tabindex="0"]')
+                    .forEach((c) => (c.tabIndex = -1));
+                card.tabIndex = 0;
+                card.focus({ preventScroll: true });
+                const view = $("chart").getBoundingClientRect();
+                const box = card.getBoundingClientRect();
+                if (
+                    box.top < view.top ||
+                    box.bottom > view.bottom ||
+                    box.left < view.left ||
+                    box.right > view.right
+                ) {
+                    const p = positions.get(id);
+                    chart
+                        .transition()
+                        .duration(duration(true))
+                        .call(
+                            zoom.translateTo,
+                            p.x + CARD.width / 2,
+                            p.y + CARD.height / 2,
+                        );
                 }
             }
 
+            // --- SEARCH ---
+            const MAX_RESULTS = 30;
+            let matches = [];
+            let active = 0;
+
+            function search(query) {
+                const words = normalize(query).split(/\s+/).filter(Boolean);
+                if (!words.length) return [];
+                // Also match names in the other language, as long as both
+                // files still describe the same tree
+                const other = data[state.lang === "es" ? "en" : "es"];
+                const paired = other && other.size === units().size;
+                const phrase = words.join(" ");
+                const found = [];
+                units().forEach((u) => {
+                    const twin = paired && other.get(u.id);
+                    const text =
+                        twin && twin.type === u.type
+                            ? `${u.text} ${twin.text}`
+                            : u.text;
+                    if (!words.every((word) => text.includes(word))) return;
+                    const name = normalize(u.name);
+                    const rank = name.startsWith(phrase)
+                        ? 0
+                        : name.includes(phrase)
+                          ? 1
+                          : u.text.includes(phrase)
+                            ? 2
+                            : 3;
+                    found.push({ u, rank });
+                });
+                return found
+                    .sort((a, b) => a.rank - b.rank || a.u.depth - b.u.depth)
+                    .map((m) => m.u);
+            }
+
+            function showResults() {
+                const query = $("search").value;
+                if (!units() || !query.trim()) return closeResults();
+                matches = search(query);
+                active = 0;
+                const extra = matches.length - MAX_RESULTS;
+                matches = matches.slice(0, MAX_RESULTS);
+
+                const list = $("results");
+                const message = (text) =>
+                    el("li", { class: "result-meta", role: "none" }, text);
+                list.replaceChildren(
+                    ...matches.map((u, k) =>
+                        el(
+                            "li",
+                            {
+                                role: "option",
+                                id: `result-${k}`,
+                                // Keep the input focused until the click lands
+                                onmousedown: (event) => event.preventDefault(),
+                                onclick: () => choose(k),
+                            },
+                            el("div", { class: "result-name" }, u.name),
+                            ...(u.head
+                                ? [
+                                      el(
+                                          "div",
+                                          {},
+                                          [u.head, u.headTitle]
+                                              .filter(Boolean)
+                                              .join(" · "),
+                                      ),
+                                  ]
+                                : []),
+                            ...(u.parent
+                                ? [
+                                      el(
+                                          "div",
+                                          { class: "result-meta" },
+                                          // The top unit is in every path
+                                          pathTo(u.parent.id)
+                                              .slice(u.depth > 1 ? 1 : 0)
+                                              .map((p) => p.name)
+                                              .join(" › "),
+                                      ),
+                                  ]
+                                : []),
+                        ),
+                    ),
+                );
+                if (!matches.length) {
+                    list.append(message(t().noResults));
+                    $("live").textContent = t().noResults;
+                }
+                if (extra > 0) list.append(message(t().moreResults(extra)));
+                list.hidden = false;
+                list.scrollTop = 0;
+                $("search").setAttribute("aria-expanded", "true");
+                markActive();
+            }
+
+            function markActive() {
+                $("results")
+                    .querySelectorAll('[role="option"]')
+                    .forEach((item, k) => {
+                        item.setAttribute("aria-selected", k === active);
+                        if (k === active)
+                            item.scrollIntoView({ block: "nearest" });
+                    });
+                if (matches.length)
+                    $("search").setAttribute(
+                        "aria-activedescendant",
+                        `result-${active}`,
+                    );
+                else $("search").removeAttribute("aria-activedescendant");
+            }
+
+            function closeResults() {
+                matches = [];
+                $("results").hidden = true;
+                $("search").setAttribute("aria-expanded", "false");
+                $("search").removeAttribute("aria-activedescendant");
+            }
+
+            function choose(k) {
+                const { id } = matches[k];
+                $("search").value = "";
+                closeResults();
+                select(id, { focus: true });
+            }
+
+            $("search").addEventListener("input", showResults);
+            $("search").addEventListener("focus", showResults);
+            $("search").addEventListener("blur", closeResults);
+            $("search").addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    event.stopPropagation();
+                    $("search").value = "";
+                    closeResults();
+                } else if (!matches.length) return;
+                else if (event.key === "Enter") {
+                    event.preventDefault();
+                    choose(active);
+                } else if (
+                    event.key === "ArrowDown" ||
+                    event.key === "ArrowUp"
+                ) {
+                    event.preventDefault();
+                    const step = event.key === "ArrowDown" ? 1 : -1;
+                    active = (active + step + matches.length) % matches.length;
+                    markActive();
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && state.selected) closeDetails();
+            });
+
             // --- INIT ---
-            updateUIText(currentLang);
-            loadData();
-            fetchGitHubDate();
+            setLanguage(state.lang).then(() =>
+                // The other language makes search bilingual; not essential
+                loadLanguage(state.lang === "es" ? "en" : "es").catch(() => {}),
+            );
         </script>
     </body>
 </html>
